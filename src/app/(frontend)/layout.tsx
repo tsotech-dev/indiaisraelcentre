@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     apple: "/logo/iic_logo_navy.png",
   },
   title: {
-    default: "India Israel Centre",
+    default: "India Israel Centre | Independent Policy Research Forum",
     template: "%s | India Israel Centre",
   },
   description:
-    "The India Israel Centre is an independent forum dedicated to rigorous academic inquiry, substantive policy engagement, and the informed public dissemination of knowledge concerning the bilateral relationship between India and Israel.",
+    "An independent forum for rigorous academic inquiry, policy engagement and public dissemination on the India-Israel bilateral relationship.",
   openGraph: {
     type: "website",
     siteName: "India Israel Centre",

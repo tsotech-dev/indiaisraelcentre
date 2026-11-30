@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["sharp"],
+  // Pages sit behind loading.tsx, so Next would stream <title>/<meta> into the
+  // <body>, where Google ignores them. Matching every user agent makes Next
+  // render metadata in <head> for all requests.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {
@@ -40,7 +44,14 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: [{ key: "Content-Security-Policy", value: csp }],
+        headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+        ],
       },
     ];
   },

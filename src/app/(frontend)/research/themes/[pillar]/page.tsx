@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -22,11 +23,12 @@ export async function generateMetadata({
   const { pillar: code } = await params
   const pillar = PILLARS.find((p) => p.code === code)
   if (!pillar) return {}
-  return {
+  return pageMeta({
     title: pillar.label,
+    qualifier: 'Research Theme',
     description: pillar.shortFraming,
-    openGraph: { title: pillar.label, description: pillar.shortFraming },
-  }
+    fallbackDescription: `${pillar.label}: research from the India Israel Centre on this theme in the India-Israel relationship.`,
+  })
 }
 
 const PILLAR_BLOBS: Record<string, string> = {

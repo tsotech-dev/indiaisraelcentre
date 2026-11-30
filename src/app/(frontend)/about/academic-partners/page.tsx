@@ -1,16 +1,16 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import Image from 'next/image'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Academic Partners',
-  description:
-    'The India Israel Centre is established in academic partnership with the Centre for Israel Studies at O.P. Jindal Global University.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Academic Partners",
+  description: "The India Israel Centre is established in academic partnership with the Centre for Israel Studies at O.P. Jindal Global University.",
+});
 
 const DEFAULTS = {
   partnerName: 'Centre for Israel Studies, O.P. Jindal Global University',

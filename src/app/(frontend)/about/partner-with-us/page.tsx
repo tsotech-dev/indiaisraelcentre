@@ -1,14 +1,15 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import ContactForm from '@/components/ContactForm'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Partner with Us',
-  description: 'Institutional partnership inquiries for the India Israel Centre.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Partner with Us",
+  description: "Explore institutional partnerships with the India Israel Centre and learn how organisations can collaborate on research, convenings and public programmes.",
+});
 
 const DEFAULTS = {
   paragraph1: 'The Centre considers institutional partnerships with bodies that work on overlapping questions or complementary geographies.',

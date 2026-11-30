@@ -1,16 +1,16 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Image from "next/image";
 import { getGlobal, getPeople } from "@/lib/payload";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "The India Israel Centre is an independent forum dedicated to academic dialogue, policy research, and public dissemination on India-Israel relations.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About the Centre",
+  description: "The India Israel Centre is an independent forum dedicated to academic dialogue, policy research, and public dissemination on India-Israel relations.",
+});
 
 const DEFAULT_AREAS = [
   {

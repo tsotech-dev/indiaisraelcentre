@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import ConveningCard from '@/components/ConveningCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
@@ -9,10 +10,10 @@ import FilterBar from '@/components/FilterBar'
 import { getConvenings, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
 
-export const metadata: Metadata = {
-  title: 'Forum Archive',
-  description: 'Archive of all past convenings of the India Israel Centre Forum.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Forum Archive",
+  description: "Archive of every past convening of the India Israel Centre Forum, including closed-door roundtables, dialogues and public lectures on India-Israel relations.",
+});
 
 export default async function ForumArchivePage() {
   const [items, c] = await Promise.all([
@@ -44,6 +45,7 @@ export default async function ForumArchivePage() {
 
       <section className="bg-iic-paper">
         <div className="max-w-7xl mx-auto px-6 py-14">
+          <h2 className="sr-only">All past convenings</h2>
           <Suspense>
             <FilterBar showFormat={false} showPillar showYear />
           </Suspense>

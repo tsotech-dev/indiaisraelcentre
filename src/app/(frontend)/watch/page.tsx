@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
@@ -10,11 +11,10 @@ import { pillarLabel, formatDate } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
 
-export const metadata: Metadata = {
-  title: "Watch",
-  description:
-    "Videos from the India Israel Centre — recorded convenings, talks, and roundtables.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Videos and Recorded Convenings",
+  description: "Videos from the India Israel Centre: recorded convenings, talks, roundtables and lectures on the India-Israel relationship, from the Centre's YouTube channel.",
+});
 
 export default async function WatchPage({
   searchParams,

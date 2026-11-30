@@ -1,14 +1,15 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from "@/components/StaticPageHero";
 import { getGlobal } from "@/lib/payload";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of Use",
-  description: "Terms of use for the India Israel Centre website.",
-};
+  description: "Terms of use for the India Israel Centre website, covering acceptable use of its research, publications, video and event content.",
+});
 
 const LAST_REVIEWED = "2026-05-11";
 

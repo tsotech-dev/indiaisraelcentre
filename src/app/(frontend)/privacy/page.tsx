@@ -1,14 +1,15 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from "@/components/StaticPageHero";
 import { getGlobal } from "@/lib/payload";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "Privacy notice of the India Israel Centre.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Notice",
+  description: "Privacy notice of the India Israel Centre website, explaining how visitor information is handled and how to contact the Centre about your data.",
+});
 
 const LAST_REVIEWED = "2026-05-11";
 

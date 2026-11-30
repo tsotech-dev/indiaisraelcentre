@@ -1,15 +1,16 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import ContactForm from '@/components/ContactForm'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Work with Us',
-  description: 'Fellowship, affiliation, and employment routes at the India Israel Centre.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Work with Us",
+  description: "Fellowship, affiliation and employment routes at the India Israel Centre, and how to apply to work with the Centre on India-Israel research and programmes.",
+});
 
 const ACCENTS = ['bg-iic-navy', 'bg-iic-saffron', 'bg-iic-gold-deep']
 

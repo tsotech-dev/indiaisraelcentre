@@ -1,14 +1,15 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from "@/components/StaticPageHero";
 import ContactForm from "@/components/ContactForm";
 import { getGlobal } from "@/lib/payload";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Editorial Inquiries",
-  description: "Contact the India Israel Centre editorial team.",
-};
+  description: "Contact the India Israel Centre editorial team for commentary submissions, research queries, corrections and editorial partnership enquiries.",
+});
 
 export default async function EditorialContactPage() {
   const c = await getGlobal("about-contact-editorial");

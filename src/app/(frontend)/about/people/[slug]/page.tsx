@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -19,11 +20,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const person = await getPerson(slug);
   if (!person) return {};
-  return {
+  return pageMeta({
     title: person.name,
-    description: `${person.role} at the India Israel Centre.`,
-    openGraph: { title: person.name },
-  };
+    qualifier: person.role,
+    description: `${person.name}, ${person.role} at the India Israel Centre.`,
+    type: "profile",
+  });
 }
 
 function normaliseName(name: string): string {

@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import PublicationCard from "@/components/PublicationCard";
 import PillarNavigatorGrid from "@/components/PillarNavigatorGrid";
 import Reveal from "@/components/Reveal";
@@ -16,11 +17,10 @@ const FORMAT_ACCENTS = [
   "bg-iic-gold-deep",
 ] as const;
 
-export const metadata: Metadata = {
-  title: "Research",
-  description:
-    "Browse the India Israel Centre's publications across six thematic pillars — Papers, Briefs, and Commentary on the India-Israel bilateral relationship.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Research and Publications",
+  description: "Browse the India Israel Centre's publications across six thematic pillars \u2014 Papers, Briefs, and Commentary on the India-Israel bilateral relationship.",
+});
 
 const FORMATS = [
   {

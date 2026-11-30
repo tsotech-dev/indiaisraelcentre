@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import Link from "next/link";
 import ConveningCard from "@/components/ConveningCard";
 import Image from "next/image";
@@ -8,11 +9,10 @@ import Reveal from "@/components/Reveal";
 import { getConvenings, getGlobal } from "@/lib/payload";
 import { pillarLabel } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Forum",
-  description:
-    "The India Israel Centre's convening programme. Closed-door roundtables, dialogues and public lectures chaired by Professor Khinvraj Jangid.",
-};
+  description: "The India Israel Centre's convening programme. Closed-door roundtables, dialogues and public lectures chaired by Professor Khinvraj Jangid.",
+});
 
 const DEFAULTS = {
   chairParagraph1:

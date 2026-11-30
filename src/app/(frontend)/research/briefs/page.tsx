@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import PublicationCard from '@/components/PublicationCard'
 import FormatHero from '@/components/FormatHero'
 import Reveal from '@/components/Reveal'
@@ -9,11 +10,10 @@ import FilterBar from '@/components/FilterBar'
 import { getPublications, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
 
-export const metadata: Metadata = {
-  title: 'Briefs',
-  description:
-    'Policy-oriented Briefs from the India Israel Centre — concise, evidence-based analysis on the India-Israel relationship.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Policy Briefs",
+  description: "Policy-oriented Briefs from the India Israel Centre \u2014 concise, evidence-based analysis on the India-Israel relationship.",
+});
 
 export default async function BriefsPage() {
   const [briefs, c] = await Promise.all([
@@ -32,6 +32,7 @@ export default async function BriefsPage() {
       />
       <section className="bg-iic-paper">
         <div className="max-w-7xl mx-auto px-6 py-14">
+          <h2 className="sr-only">All briefs</h2>
           <Suspense>
             <FilterBar showFormat={false} showPillar showYear />
           </Suspense>

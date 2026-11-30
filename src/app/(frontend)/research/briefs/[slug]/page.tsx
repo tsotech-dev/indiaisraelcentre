@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import PublicationDetailHero from '@/components/PublicationDetailHero'
 import CitationBlock from '@/components/CitationBlock'
@@ -19,11 +20,13 @@ export async function generateMetadata({
   const { slug } = await params
   const brief = await getPublication(slug, 'brief')
   if (!brief) return {}
-  return {
+  return pageMeta({
     title: brief.title,
-    description: brief.abstract?.slice(0, 200),
-    openGraph: { title: brief.title, description: brief.abstract?.slice(0, 200), type: 'article' },
-  }
+    qualifier: 'Brief',
+    description: brief.abstract,
+    fallbackDescription: `${brief.title}: a brief from the India Israel Centre on the India-Israel bilateral relationship.`,
+    type: 'article',
+  })
 }
 
 export default async function BriefDetailPage({

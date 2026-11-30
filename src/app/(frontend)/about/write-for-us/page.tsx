@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 
-export const metadata: Metadata = {
-  title: 'Write For Us',
-  description:
-    'Writing submission guidelines for contributors to the India Israel Centre: scope, categories, submission procedure, citation standards and editorial process.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Write For Us",
+  description: "Writing submission guidelines for contributors to the India Israel Centre: scope, categories, submission procedure, citation standards and editorial process.",
+});
 
 const EMAIL = 'research@indiaisraelcentre.org'
 

@@ -1,14 +1,15 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Governance',
-  description: 'Governance structure of the India Israel Centre — board composition and editorial independence.',
-}
+export const metadata: Metadata = pageMeta({
+  title: "Governance",
+  description: "Governance structure of the India Israel Centre, covering board composition and the editorial independence of its research and public programmes.",
+});
 
 const BOARD = [
   { name: 'Placeholder Director', title: 'Chair', affiliation: 'Affiliation to be confirmed' },

@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,11 +33,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const video = await getAnyVideo(slug);
   if (!video) return {};
-  return {
+  return pageMeta({
     title: video.title,
-    description: video.description?.slice(0, 200),
-    openGraph: { title: video.title, type: "video.other" },
-  };
+    qualifier: "Video",
+    description: video.description,
+    fallbackDescription: `${video.title}: a video from the India Israel Centre, covering the India-Israel relationship.`,
+    type: "video.other",
+  });
 }
 
 export default async function WatchDetailPage({

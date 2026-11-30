@@ -12,6 +12,8 @@ import {
   getGlobal,
   getVideos,
 } from "@/lib/payload";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import MediaMarquee from "@/components/MediaMarquee";
 import NewsBannerSlider, { type BannerSlide } from "@/components/NewsBannerSlider";
 import {
@@ -34,6 +36,13 @@ const ORG_JSONLD = {
     "https://linkedin.com/company/india-israel-centre",
   ],
 };
+
+export const metadata: Metadata = pageMeta({
+  title: "India Israel Centre",
+  absoluteTitle: "India Israel Centre | Independent Policy Research Forum",
+  description:
+    "An independent forum for rigorous academic inquiry, policy engagement and public dissemination on the India-Israel bilateral relationship.",
+});
 
 const CHAIR_QUOTE =
   "India and Israel present fascinating case studies of nationalism and universalism, religion and secularism, and majority and minority identities.";

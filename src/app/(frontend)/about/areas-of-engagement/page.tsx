@@ -1,16 +1,16 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Areas of Engagement',
-  description:
-    "The Centre's work runs across five areas: Academic Dialogue, Policy Conversations, Public Dissemination, Research and Analysis, and Events and Roundtables.",
-}
+export const metadata: Metadata = pageMeta({
+  title: "Areas of Engagement",
+  description: "The Centre's work runs across five areas: Academic Dialogue, Policy Conversations, Public Dissemination, Research and Analysis, and Events and Roundtables.",
+});
 
 const DEFAULT_INTRO =
   "The Centre's work runs across five areas, which overlap in practice."

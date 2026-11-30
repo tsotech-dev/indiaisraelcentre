@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -22,10 +23,13 @@ export async function generateMetadata({
   const { slug } = await params
   const c = await getConvening(slug)
   if (!c) return {}
-  return {
+  return pageMeta({
     title: c.title,
-    openGraph: { title: c.title, type: 'article' },
-  }
+    qualifier: 'Forum Convening',
+    description: c.description,
+    fallbackDescription: `${c.title}: a convening of the India Israel Centre Forum held on ${formatDate(c.eventDate)}, with discussion of the India-Israel relationship.`,
+    type: 'article',
+  })
 }
 
 export default async function ConveningDetailPage({

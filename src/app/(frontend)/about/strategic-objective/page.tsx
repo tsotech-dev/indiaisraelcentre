@@ -1,16 +1,16 @@
 export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'Strategic Objective',
-  description:
-    "The India Israel Centre's strategic objective: consolidate and advance the India-Israel bilateral relationship through sustained academic inquiry and informed public discourse.",
-}
+export const metadata: Metadata = pageMeta({
+  title: "Strategic Objective",
+  description: "The India Israel Centre's strategic objective: consolidate and advance the India-Israel bilateral relationship through sustained academic inquiry and informed public discourse.",
+});
 
 const DEFAULT_P1 =
   "To consolidate and advance the India-Israel bilateral relationship through sustained academic inquiry, evidence-based policy engagement, and informed public discourse, establishing the partnership as a strategically consequential, institutionally grounded, and enduring pillar of India's foreign policy architecture in a rapidly evolving international order."

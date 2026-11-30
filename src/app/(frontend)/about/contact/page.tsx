@@ -1,16 +1,16 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { pageMeta } from '@/lib/seo'
 import Link from "next/link";
 import StaticPageHero from "@/components/StaticPageHero";
 import Reveal from "@/components/Reveal";
 import { getGlobal } from "@/lib/payload";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact and Engagement",
-  description:
-    "Contact the India Israel Centre — editorial inquiries, media inquiries, institutional partnerships, and fellowship routes.",
-};
+  description: "Contact the India Israel Centre \u2014 editorial inquiries, media inquiries, institutional partnerships, and fellowship routes.",
+});
 
 const ROUTE_META = [
   { href: "/about/contact/editorial/", email: "", accent: "bg-iic-navy" },

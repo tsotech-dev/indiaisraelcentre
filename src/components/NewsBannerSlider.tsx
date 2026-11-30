@@ -89,9 +89,9 @@ export default function NewsBannerSlider({ slides }: { slides: BannerSlide[] }) 
                       {s.label}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg sm:text-2xl lg:text-3xl font-bold leading-snug text-white line-clamp-3">
+                  <p className="font-display text-lg sm:text-2xl lg:text-3xl font-bold leading-snug text-white line-clamp-3">
                     {s.title}
-                  </h3>
+                  </p>
                   {s.meta && (
                     <div className="mt-1.5 text-xs sm:text-sm font-sans text-white/60 truncate">{s.meta}</div>
                   )}
