@@ -12,6 +12,7 @@ import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
   title: "Forum Archive",
+  absoluteTitle: "Forum Archive | All Past India Israel Centre Convenings",
   description: "Archive of every past convening of the India Israel Centre Forum, including closed-door roundtables, dialogues and public lectures on India-Israel relations.",
 });
 

@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
   title: "Terms of Use",
+  absoluteTitle: "Website Terms of Use | India Israel Centre Policy Forum",
   description: "Terms of use for the India Israel Centre website, covering acceptable use of its research, publications, video and event content.",
 });
 

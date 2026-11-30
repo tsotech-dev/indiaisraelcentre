@@ -178,6 +178,16 @@ export interface SiteVideo {
   source: 'cms' | 'youtube'
 }
 
+/**
+ * URL slug for a channel video: lowercase, no underscores. Crawlers and some
+ * link tools lowercase URLs, and YouTube ids are case-sensitive, so lookups
+ * go through normalizeSlug() and the real id is still taken from `videoUrl`.
+ */
+function youtubeSlug(id: string): string {
+  return `yt-${id.toLowerCase().replace(/_/g, '-')}`
+}
+const normalizeSlug = (slug: string) => decodeURIComponent(slug).toLowerCase().replace(/_/g, '-')
+
 const YT_ID_RE = /(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/
 
 /**
@@ -219,7 +229,7 @@ export async function getAllVideos(opts: { pillar?: string } = {}): Promise<Site
     .map((v) => ({
       id: `yt-${v.id}`,
       title: v.title,
-      slug: `yt-${v.id}`,
+      slug: youtubeSlug(v.id),
       date: v.publishedAt,
       pillar: null,
       description: v.description || null,
@@ -235,5 +245,6 @@ export async function getAllVideos(opts: { pillar?: string } = {}): Promise<Site
 /** One video by slug: an admin entry, or a channel upload ("yt-<id>"). */
 export async function getAnyVideo(slug: string): Promise<SiteVideo | null> {
   const all = await getAllVideos()
-  return all.find((v) => v.slug === slug) ?? null
+  const wanted = normalizeSlug(slug)
+  return all.find((v) => normalizeSlug(v.slug) === wanted) ?? null
 }

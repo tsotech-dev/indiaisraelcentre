@@ -9,6 +9,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Areas of Engagement",
+  absoluteTitle: "Areas of Engagement | India Israel Centre Programmes",
   description: "The Centre's work runs across five areas: Academic Dialogue, Policy Conversations, Public Dissemination, Research and Analysis, and Events and Roundtables.",
 });
 

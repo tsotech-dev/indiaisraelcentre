@@ -23,7 +23,8 @@ export async function generateMetadata({
   return pageMeta({
     title: person.name,
     qualifier: person.role,
-    description: `${person.name}, ${person.role} at the India Israel Centre.`,
+    description: person.bio,
+    fallbackDescription: `${person.name} is ${person.role} at the India Israel Centre, an independent forum for academic dialogue and policy research on India-Israel relations.`,
     type: "profile",
   });
 }

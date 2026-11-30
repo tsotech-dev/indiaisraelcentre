@@ -9,6 +9,7 @@ import { getGlobal, getPeople } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
   title: "About the Centre",
+  absoluteTitle: "About India Israel Centre | Independent Policy Forum",
   description: "The India Israel Centre is an independent forum dedicated to academic dialogue, policy research, and public dissemination on India-Israel relations.",
 });
 
@@ -67,7 +68,7 @@ export default async function AboutPage() {
   const eyebrow =
     (c?.eyebrow as string | undefined) ??
     "An Independent Policy Research Forum";
-  const title = (c?.title as string | undefined) ?? "India Israel Centre";
+  const title = (c?.title as string | undefined) ?? "About the India Israel Centre";
   const subtitle =
     (c?.subtitle as string | undefined) ??
     "Advancing Scholarship and Policy on India-Israel Relations";

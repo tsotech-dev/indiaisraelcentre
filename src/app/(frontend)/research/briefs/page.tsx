@@ -12,6 +12,7 @@ import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
   title: "Policy Briefs",
+  absoluteTitle: "Policy Briefs on India-Israel Ties | India Israel Centre",
   description: "Policy-oriented Briefs from the India Israel Centre \u2014 concise, evidence-based analysis on the India-Israel relationship.",
 });
 

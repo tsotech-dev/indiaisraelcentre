@@ -12,6 +12,7 @@ import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
   title: "Commentary",
+  absoluteTitle: "Commentary on India-Israel Relations | India Israel Centre",
   description: "Timely commentary and essays from the India Israel Centre, offering analysis of developments in the India-Israel relationship.",
 });
 

@@ -13,6 +13,7 @@ const PAGE_SIZE = 12;
 
 export const metadata: Metadata = pageMeta({
   title: "Videos and Recorded Convenings",
+  absoluteTitle: "Videos and Recorded Convenings | India Israel Centre",
   description: "Videos from the India Israel Centre: recorded convenings, talks, roundtables and lectures on the India-Israel relationship, from the Centre's YouTube channel.",
 });
 

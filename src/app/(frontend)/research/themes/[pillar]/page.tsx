@@ -23,8 +23,16 @@ export async function generateMetadata({
   const { pillar: code } = await params
   const pillar = PILLARS.find((p) => p.code === code)
   if (!pillar) return {}
+  const SHORT: Record<string, string> = {
+    identity: 'Identity and Heritage',
+    governance: 'Democratic Governance',
+    security: 'Security and Strategy',
+    technology: 'Innovation Corridor',
+    development: 'Inclusive Development',
+    culture: 'Shared Heritage',
+  }
   return pageMeta({
-    title: pillar.label,
+    title: SHORT[pillar.code] ?? pillar.label,
     qualifier: 'Research Theme',
     description: pillar.shortFraming,
     fallbackDescription: `${pillar.label}: research from the India Israel Centre on this theme in the India-Israel relationship.`,

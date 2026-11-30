@@ -9,6 +9,7 @@ import { getGlobal } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact and Engagement",
+  absoluteTitle: "Contact and Engagement | India Israel Centre \u2013 Get in Touch",
   description: "Contact the India Israel Centre \u2014 editorial inquiries, media inquiries, institutional partnerships, and fellowship routes.",
 });
 

@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy Notice",
+  absoluteTitle: "Privacy Notice | India Israel Centre Website Privacy",
   description: "Privacy notice of the India Israel Centre website, explaining how visitor information is handled and how to contact the Centre about your data.",
 });
 

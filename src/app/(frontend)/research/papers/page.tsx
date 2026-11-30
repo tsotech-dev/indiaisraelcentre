@@ -12,6 +12,7 @@ import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
   title: "Research Papers",
+  absoluteTitle: "Research Papers on India-Israel Ties | India Israel Centre",
   description: "Extended analytical scholarship from the India Israel Centre: research papers on the India-Israel bilateral relationship across six thematic pillars.",
 });
 

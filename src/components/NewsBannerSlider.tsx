@@ -60,7 +60,7 @@ export default function NewsBannerSlider({ slides }: { slides: BannerSlide[] }) 
                   {s.image ? (
                     <Image
                       src={s.image.src}
-                      alt={s.image.alt}
+                      alt={s.image.alt || s.title}
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 128px, 192px"

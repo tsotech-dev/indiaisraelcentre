@@ -11,6 +11,7 @@ import { pillarLabel } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
   title: "The Forum",
+  absoluteTitle: "The Forum | India Israel Centre Convenings and Roundtables",
   description: "The India Israel Centre's convening programme. Closed-door roundtables, dialogues and public lectures chaired by Professor Khinvraj Jangid.",
 });
 

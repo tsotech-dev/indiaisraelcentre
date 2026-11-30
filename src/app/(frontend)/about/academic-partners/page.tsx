@@ -9,6 +9,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Academic Partners",
+  absoluteTitle: "Academic Partnership with O.P. Jindal Global University",
   description: "The India Israel Centre is established in academic partnership with the Centre for Israel Studies at O.P. Jindal Global University.",
 });
 

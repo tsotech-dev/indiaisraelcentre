@@ -9,6 +9,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Work with Us",
+  absoluteTitle: "Work with Us | Fellowships at the India Israel Centre",
   description: "Fellowship, affiliation and employment routes at the India Israel Centre, and how to apply to work with the Centre on India-Israel research and programmes.",
 });
 

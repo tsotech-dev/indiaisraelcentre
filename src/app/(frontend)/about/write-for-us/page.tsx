@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal'
 
 export const metadata: Metadata = pageMeta({
   title: "Write For Us",
+  absoluteTitle: "Write for Us: Submission Guidelines | India Israel Centre",
   description: "Writing submission guidelines for contributors to the India Israel Centre: scope, categories, submission procedure, citation standards and editorial process.",
 });
 

@@ -8,6 +8,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Partner with Us",
+  absoluteTitle: "Partner with Us | India Israel Centre Collaborations",
   description: "Explore institutional partnerships with the India Israel Centre and learn how organisations can collaborate on research, convenings and public programmes.",
 });
 

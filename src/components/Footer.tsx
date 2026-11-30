@@ -24,6 +24,8 @@ const COLUMNS = [
     links: [
       { label: "About the Centre", href: "/about/" },
       { label: "Strategic Objective", href: "/about/strategic-objective/" },
+      { label: "Areas of Engagement", href: "/about/areas-of-engagement/" },
+      { label: "Governance", href: "/about/governance/" },
       { label: "Academic Partners", href: "/about/academic-partners/" },
     ],
   },

@@ -19,6 +19,7 @@ const FORMAT_ACCENTS = [
 
 export const metadata: Metadata = pageMeta({
   title: "Research and Publications",
+  absoluteTitle: "Research and Publications | India Israel Centre Analysis",
   description: "Browse the India Israel Centre's publications across six thematic pillars \u2014 Papers, Briefs, and Commentary on the India-Israel bilateral relationship.",
 });
 

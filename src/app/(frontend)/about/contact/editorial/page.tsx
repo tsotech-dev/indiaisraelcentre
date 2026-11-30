@@ -8,6 +8,7 @@ import { getGlobal } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
   title: "Editorial Inquiries",
+  absoluteTitle: "Editorial Inquiries | India Israel Centre Editorial Team",
   description: "Contact the India Israel Centre editorial team for commentary submissions, research queries, corrections and editorial partnership enquiries.",
 });
 

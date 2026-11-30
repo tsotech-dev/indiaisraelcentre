@@ -9,6 +9,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Strategic Objective",
+  absoluteTitle: "Strategic Objective | India Israel Centre \u2013 Policy Research",
   description: "The India Israel Centre's strategic objective: consolidate and advance the India-Israel bilateral relationship through sustained academic inquiry and informed public discourse.",
 });
 

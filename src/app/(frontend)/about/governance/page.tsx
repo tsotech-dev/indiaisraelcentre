@@ -8,6 +8,7 @@ import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
   title: "Governance",
+  absoluteTitle: "Governance and Editorial Independence | India Israel Centre",
   description: "Governance structure of the India Israel Centre, covering board composition and the editorial independence of its research and public programmes.",
 });
 
