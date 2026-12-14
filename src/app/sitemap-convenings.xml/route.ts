@@ -16,7 +16,7 @@ export async function GET() {
 
     entries = result.docs.map(
       (doc) =>
-        `<url><loc>${base}/forum/${doc.slug as string}/</loc><lastmod>${new Date(doc.updatedAt).toISOString().split('T')[0]}</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>`,
+        `<url><loc>${base}/forum/${(doc.slug as string).toLowerCase()}</loc><lastmod>${new Date(doc.updatedAt).toISOString().split('T')[0]}</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>`,
     )
   } catch {
     // Empty sitemap if DB unavailable

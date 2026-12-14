@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, articleJsonLd } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import PublicationDetailHero from '@/components/PublicationDetailHero'
 import CitationBlock from '@/components/CitationBlock'
@@ -25,6 +25,7 @@ export async function generateMetadata({
     description: paper.abstract,
     fallbackDescription: `${paper.title}: a paper from the India Israel Centre on the India-Israel bilateral relationship.`,
     type: 'article',
+    path: `/research/papers/${paper.slug.toLowerCase()}`,
     openGraph: {
       publishedTime: paper.publishedDate,
       authors: paper.authors.map((a: { name: string }) => a.name),
@@ -51,22 +52,17 @@ export default async function PaperDetailPage({
   const pdfUrl =
     paper.pdf && typeof paper.pdf === 'object' && 'url' in paper.pdf ? paper.pdf.url : null
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ScholarlyArticle',
-    headline: paper.title,
+  const jsonLd = articleJsonLd({
+    type: 'ScholarlyArticle',
+    title: paper.title,
     description: paper.abstract,
+    path: `/research/papers/${paper.slug.toLowerCase()}`,
     datePublished: paper.publishedDate,
-    author: paper.authors.map((a: { name: string }) => ({ '@type': 'Person', name: a.name })),
-    publisher: {
-      '@type': 'Organization',
-      name: 'India Israel Centre',
-      url: 'https://indiaisraelcentre.org',
-    },
-    url: `https://indiaisraelcentre.org/research/papers/${paper.slug}/`,
+    dateModified: paper.updatedAt as string | undefined,
+    authors: paper.authors,
     keywords: pillar,
-    ...(paper.doi && { url: paper.doi }),
-  }
+    doi: paper.doi || undefined,
+  })
 
   return (
     <>
@@ -80,8 +76,8 @@ export default async function PaperDetailPage({
         pillarLabel={pillar}
         pillarCode={paper.pillar}
         crumbs={[
-          { label: 'Research', href: '/research/' },
-          { label: 'Papers', href: '/research/papers/' },
+          { label: 'Research', href: '/research' },
+          { label: 'Papers', href: '/research/papers' },
           { label: paper.title },
         ]}
       />

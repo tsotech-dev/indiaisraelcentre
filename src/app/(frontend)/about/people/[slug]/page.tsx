@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from "next";
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, absoluteUrl, plainText, ORG_ID, SITE_NAME } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: person.bio,
     fallbackDescription: `${person.name} is ${person.role} at the India Israel Centre, an independent forum for academic dialogue and policy research on India-Israel relations.`,
     type: "profile",
+    path: `/about/people/${person.slug.toLowerCase()}`,
   });
 }
 
@@ -91,12 +92,26 @@ export default async function PersonProfilePage({
     )
   );
 
+  const personUrl = absoluteUrl(`/about/people/${person.slug.toLowerCase()}`);
+  const bioText = plainText(person.bio).replace(/\s+/g, " ").trim();
+  // A name alone is too short to describe a page; the role makes the H1 say who this is.
+  const h1Text =
+    person.name.length >= 20
+      ? person.name
+      : person.role && `${person.name}, ${person.role}`.length <= 60
+        ? `${person.name}, ${person.role}`
+        : `${person.name}, ${SITE_NAME}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: person.name,
-    jobTitle: person.role,
-    url: `https://indiaisraelcentre.org/about/people/${person.slug}/`,
+    "@id": `${personUrl}#person`,
+    name: person.name.trim(),
+    ...(person.role && { jobTitle: person.role }),
+    url: personUrl,
+    worksFor: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
+    ...(bioText && { description: bioText.slice(0, 300) }),
+    ...(photoUrl && { image: photoUrl.startsWith("http") ? photoUrl : absoluteUrl(photoUrl) }),
     ...(person.email && { email: person.email }),
   };
 
@@ -146,7 +161,7 @@ export default async function PersonProfilePage({
                 / People
               </div>
               <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900 mb-3">
-                {person.name}
+                {h1Text}
               </h1>
               <p className="text-lg md:text-xl text-stone-500 font-display italic font-light mb-5">
                 {person.role}

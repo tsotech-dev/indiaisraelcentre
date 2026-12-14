@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -11,6 +11,7 @@ import { getConvenings, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
+  path: '/forum/archive',
   title: "Forum Archive",
   absoluteTitle: "Forum Archive | All Past India Israel Centre Convenings",
   description: "Archive of every past convening of the India Israel Centre Forum, including closed-door roundtables, dialogues and public lectures on India-Israel relations.",
@@ -31,12 +32,12 @@ export default async function ForumArchivePage() {
           style={{ background: 'radial-gradient(circle, #003D7A 0%, transparent 70%)' }}
         />
         <div className="relative max-w-7xl mx-auto px-6 pt-12 pb-14">
-          <Breadcrumbs crumbs={[{ label: 'Forum', href: '/forum/' }, { label: 'Archive' }]} />
+          <Breadcrumbs crumbs={[{ label: 'Forum', href: '/forum' }, { label: 'Archive' }]} />
           <div className="text-[11px] font-sans font-bold uppercase tracking-[0.24em] text-iic-saffron mb-4 animate-fade-up">
             / Archive
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900 mb-4 animate-fade-up delay-1">
-            All convenings.
+            All past Forum convenings.
           </h1>
           <p className="text-lg md:text-xl text-stone-500 font-display italic font-light max-w-2xl animate-fade-up delay-2">
             {(c?.description as string | undefined) ?? 'A record of every gathering the Forum has held — closed dialogues, roundtables, and public lectures.'}

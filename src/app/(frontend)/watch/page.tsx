@@ -12,6 +12,7 @@ import { pillarLabel, formatDate } from "@/lib/utils";
 const PAGE_SIZE = 12;
 
 export const metadata: Metadata = pageMeta({
+  path: '/watch',
   title: "Videos and Recorded Convenings",
   absoluteTitle: "Videos and Recorded Convenings | India Israel Centre",
   description: "Videos from the India Israel Centre: recorded convenings, talks, roundtables and lectures on the India-Israel relationship, from the Centre's YouTube channel.",
@@ -41,7 +42,7 @@ export default async function WatchPage({
         <div className="relative max-w-5xl mx-auto px-6 pt-12 pb-16">
           <Breadcrumbs crumbs={[{ label: "Watch" }]} />
           <h1 className="font-display text-5xl md:text-6xl font-bold leading-[0.98] tracking-tight text-stone-900">
-            Watch
+            Watch: Videos and Recorded Convenings
           </h1>
           <p className="mt-4 text-lg text-stone-500 max-w-xl">
             Recorded convenings, talks, and roundtables from the India Israel
@@ -64,7 +65,7 @@ export default async function WatchPage({
                 return (
                   <Reveal key={v.id} delay={Math.min(i * 80, 320)}>
                     <Link
-                      href={`/watch/${v.slug}/`}
+                      href={`/watch/${String(v.slug).toLowerCase()}`}
                       className="group block bg-white border border-stone-200 rounded-xl overflow-hidden hover-lift hover:border-iic-navy/30 transition-colors"
                     >
                       <div className="relative aspect-video bg-iic-ink overflow-hidden">

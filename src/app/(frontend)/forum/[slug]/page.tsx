@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, splitHeading, absoluteUrl, plainText, ORG_ID, SITE_NAME } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -14,6 +14,16 @@ import { formatDate, conveningFormatLabel, pillarLabel } from '@/lib/utils'
 import { getConvening } from '@/lib/payload'
 
 type MediaObj = { url: string; alt?: string; width?: number; height?: number }
+
+/** Absolute URLs of a convening's event photos. */
+function eventImageUrls(c: { eventImages?: unknown }): string[] {
+  const list = Array.isArray(c.eventImages) ? c.eventImages : []
+  return list
+    .map((e) => (e as { image?: MediaObj | string | null })?.image)
+    .map((img) => (img && typeof img === 'object' ? img.url : undefined))
+    .filter((u): u is string => !!u)
+    .map((u) => (u.startsWith('http') ? u : absoluteUrl(u)))
+}
 
 export async function generateMetadata({
   params,
@@ -29,6 +39,8 @@ export async function generateMetadata({
     description: c.description,
     fallbackDescription: `${c.title}: a convening of the India Israel Centre Forum held on ${formatDate(c.eventDate)}, with discussion of the India-Israel relationship.`,
     type: 'article',
+    path: `/forum/${c.slug.toLowerCase()}`,
+    image: eventImageUrls(c)[0],
   })
 }
 
@@ -50,14 +62,29 @@ export default async function ConveningDetailPage({
   const eventImages = Array.isArray(c.eventImages) ? c.eventImages : []
   const pressReleases = Array.isArray(c.pressReleases) ? c.pressReleases : []
 
+  const heading = splitHeading(c.title)
+  const pageUrl = absoluteUrl(`/forum/${c.slug.toLowerCase()}`)
+  const summary = plainText(c.description).replace(/\s+/g, ' ').trim()
+  const photos = eventImageUrls(c)
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: c.title,
+    '@id': `${pageUrl}#event`,
+    name: c.title.replace(/\s+/g, ' ').trim(),
     startDate: c.eventDate,
-    organizer: { '@type': 'Organization', name: 'India Israel Centre' },
+    description: (summary || `${c.title}: a convening of the ${SITE_NAME} Forum on India-Israel relations.`).slice(0, 300),
+    organizer: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: absoluteUrl('/') },
     eventStatus: 'https://schema.org/EventScheduled',
-    url: `https://indiaisraelcentre.org/forum/${c.slug}/`,
+    eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+    location: [
+      { '@type': 'Place', name: `${SITE_NAME} Forum convening`, address: 'India' },
+      { '@type': 'VirtualLocation', url: pageUrl },
+    ],
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en',
+    ...(photos.length > 0 && { image: photos.slice(0, 5) }),
   }
 
   return (
@@ -74,7 +101,7 @@ export default async function ConveningDetailPage({
         <div className="relative max-w-4xl mx-auto px-6 pt-12 pb-16">
           <Breadcrumbs
             crumbs={[
-              { label: 'Forum', href: '/forum/' },
+              { label: 'Forum', href: '/forum' },
               { label: c.title },
             ]}
           />
@@ -87,7 +114,7 @@ export default async function ConveningDetailPage({
             )}
             {c.pillar && pillar && (
               <Link
-                href={`/research/themes/${c.pillar}/`}
+                href={`/research/themes/${c.pillar}`}
                 className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] text-stone-400 hover:text-iic-saffron transition-colors"
               >
                 {pillar}
@@ -95,9 +122,14 @@ export default async function ConveningDetailPage({
             )}
           </div>
 
-          <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight mb-8 animate-fade-up delay-1">
-            {c.title}
+          <h1 className={`font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight ${heading.sub ? 'mb-4' : 'mb-8'} animate-fade-up delay-1`}>
+            {heading.main}
           </h1>
+          {heading.sub && (
+            <p className="font-display italic text-xl md:text-2xl text-stone-300 mb-8 max-w-3xl animate-fade-up delay-1">
+              {heading.sub}
+            </p>
+          )}
 
           <div className="flex items-center gap-4 animate-fade-up delay-2">
             <div className="shrink-0 w-16 text-center">
@@ -136,7 +168,7 @@ export default async function ConveningDetailPage({
                   <a
                     href={(c.pdfFile as MediaObj).url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="text-iic-saffron-deep hover:underline"
                   >
                     Open it here.
@@ -146,7 +178,7 @@ export default async function ConveningDetailPage({
               <a
                 href={(c.pdfFile as MediaObj).url}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="inline-block mt-3 text-xs font-sans text-iic-saffron-deep hover:underline"
               >
                 Open PDF in new tab
@@ -181,7 +213,7 @@ export default async function ConveningDetailPage({
                   if (!img?.url) return null
                   return {
                     src: img.url,
-                    alt: item.caption ?? img.alt ?? `Event photo ${i + 1}`,
+                    alt: (item.caption ?? img.alt ?? `Event photo ${i + 1}`).slice(0, 110),
                     caption: item.caption,
                   }
                 })
@@ -218,7 +250,7 @@ export default async function ConveningDetailPage({
                       key={i}
                       href={item.url ?? '#'}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer nofollow"
                       className="group flex flex-col bg-white border border-stone-200 rounded-xl overflow-hidden hover:border-iic-navy/40 hover:shadow-md transition-all duration-200"
                     >
                       {/* Thumbnail */}
@@ -226,7 +258,7 @@ export default async function ConveningDetailPage({
                         {thumb?.url ? (
                           <Image
                             src={thumb.url}
-                            alt={item.headline ?? item.outlet ?? 'Press coverage'}
+                            alt={(item.headline ?? item.outlet ?? 'Press coverage').slice(0, 110)}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                             sizes="(max-width: 768px) 100vw, 33vw"

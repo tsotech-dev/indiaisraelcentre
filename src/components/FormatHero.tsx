@@ -62,6 +62,12 @@ export default function FormatHero({
                   <span className="italic font-light text-stone-500">{italic}</span>
                 </>
               )}
+              {`${title} ${italic ?? ''}`.trim().length < 20 && (
+                <>
+                  {' '}
+                  <span className="italic font-light text-stone-500">on India-Israel relations</span>
+                </>
+              )}
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed max-w-2xl animate-fade-up delay-2">
               {description}

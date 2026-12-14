@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/governance',
   title: "Governance",
   absoluteTitle: "Governance and Editorial Independence | India Israel Centre",
   description: "Governance structure of the India Israel Centre, covering board composition and the editorial independence of its research and public programmes.",
@@ -34,7 +35,7 @@ export default async function GovernancePage() {
         eyebrow="Governance"
         title="How the Centre is run."
         description="Board oversight, editorial independence, and the separation between the two."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Governance' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Governance' }]}
       />
       <section className="bg-white border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-14 space-y-6 text-stone-700 leading-relaxed text-lg">

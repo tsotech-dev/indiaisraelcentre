@@ -231,13 +231,13 @@ export default function Footer() {
               </svg>
             </a>
             <Link
-              href="/privacy/"
+              href="/privacy"
               className="text-xs font-sans text-stone-500 hover:text-stone-300"
             >
               Privacy
             </Link>
             <Link
-              href="/terms/"
+              href="/terms"
               className="text-xs font-sans text-stone-500 hover:text-stone-300"
             >
               Terms

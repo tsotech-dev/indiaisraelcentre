@@ -1,13 +1,14 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from "next";
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, atLeast } from '@/lib/seo'
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Image from "next/image";
 import { getGlobal, getPeople } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
+  path: '/about',
   title: "About the Centre",
   absoluteTitle: "About India Israel Centre | Independent Policy Forum",
   description: "The India Israel Centre is an independent forum dedicated to academic dialogue, policy research, and public dissemination on India-Israel relations.",
@@ -68,7 +69,7 @@ export default async function AboutPage() {
   const eyebrow =
     (c?.eyebrow as string | undefined) ??
     "An Independent Policy Research Forum";
-  const title = (c?.title as string | undefined) ?? "About the India Israel Centre";
+  const title = atLeast(c?.title, "About the India Israel Centre");
   const subtitle =
     (c?.subtitle as string | undefined) ??
     "Advancing Scholarship and Policy on India-Israel Relations";
@@ -180,7 +181,7 @@ export default async function AboutPage() {
               {stratText}
             </p>
             <Link
-              href="/about/strategic-objective/"
+              href="/about/strategic-objective"
               className="text-sm font-sans font-semibold text-iic-saffron underline-anim"
             >
               Read more →
@@ -237,7 +238,7 @@ export default async function AboutPage() {
                 </h2>
                 <p className="text-lg text-stone-700 leading-relaxed mb-6">{chairSummary}</p>
                 <Link
-                  href="/about/people/khinvraj-jangid/"
+                  href="/about/people/khinvraj-jangid"
                   className="inline-flex items-center gap-2 text-sm font-sans font-semibold text-iic-navy underline-anim"
                 >
                   Full profile →
@@ -299,7 +300,7 @@ export default async function AboutPage() {
                       return (
                         <Reveal key={person.id as string} delay={Math.min(i * 60, 300)}>
                           <Link
-                            href={`/about/people/${person.slug}/`}
+                            href={`/about/people/${String(person.slug).toLowerCase()}`}
                             className="group block bg-iic-paper border border-stone-200 rounded-xl overflow-hidden hover-lift hover:border-iic-navy/30 transition-colors"
                           >
                             <div className="relative aspect-[4/3] bg-gradient-to-br from-iic-saffron via-iic-saffron-deep to-iic-navy overflow-hidden">
@@ -364,7 +365,7 @@ export default async function AboutPage() {
                   {partnersIntro}
                 </p>
                 <Link
-                  href="/about/academic-partners/"
+                  href="/about/academic-partners"
                   className="inline-flex items-center gap-2 text-sm font-sans font-semibold text-iic-navy underline-anim"
                 >
                   More on the partnership →

@@ -1,3 +1,4 @@
+import { revalidateSite } from '../lib/revalidate'
 import type { CollectionConfig } from 'payload'
 
 function slugify(name: string): string {
@@ -21,6 +22,8 @@ export const People: CollectionConfig = {
     read: () => true,
   },
   hooks: {
+    afterChange: [() => { revalidateSite() }],
+    afterDelete: [() => { revalidateSite() }],
     beforeChange: [
       ({ data }) => {
         if (data.slug) {

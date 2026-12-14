@@ -6,10 +6,10 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 const NAV_ITEMS = [
-  { label: 'Research', href: '/research/' },
-  { label: 'Forum', href: '/forum/' },
-  { label: 'Watch', href: '/watch/' },
-  { label: 'About', href: '/about/' },
+  { label: 'Research', href: '/research' },
+  { label: 'Forum', href: '/forum' },
+  { label: 'Watch', href: '/watch' },
+  { label: 'About', href: '/about' },
 ]
 
 export default function Header() {
@@ -68,7 +68,7 @@ export default function Header() {
 
         <div className="hidden md:flex items-center gap-3">
           <Link
-            href="/about/contact/"
+            href="/about/contact"
             className="group/contact relative text-[11px] font-sans font-bold uppercase tracking-[0.15em] text-white"
           >
             Contact
@@ -113,7 +113,7 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            href="/about/contact/"
+            href="/about/contact"
             className="text-base font-sans font-medium text-stone-300 hover:text-white py-2 transition-colors border-t border-white/10 mt-2 pt-3"
           >
             Contact

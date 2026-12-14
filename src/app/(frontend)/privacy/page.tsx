@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300
 
 import type { Metadata } from "next";
 import { pageMeta } from '@/lib/seo'
@@ -7,6 +7,7 @@ import { getGlobal } from "@/lib/payload";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
+  path: '/privacy',
   title: "Privacy Notice",
   absoluteTitle: "Privacy Notice | India Israel Centre Website Privacy",
   description: "Privacy notice of the India Israel Centre website, explaining how visitor information is handled and how to contact the Centre about your data.",

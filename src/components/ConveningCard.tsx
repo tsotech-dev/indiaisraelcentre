@@ -27,7 +27,7 @@ export default function ConveningCard({
 
   return (
     <Link
-      href={`/forum/${slug}/`}
+      href={`/forum/${slug.toLowerCase()}`}
       className="group flex gap-5 border border-stone-200 rounded-sm p-5 bg-white hover-lift hover:border-iic-navy/40 relative overflow-hidden"
     >
       <span className="absolute inset-y-0 left-0 w-[3px] bg-iic-navy scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-500" />

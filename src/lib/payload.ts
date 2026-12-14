@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 
@@ -6,6 +7,36 @@ export async function getPayloadClient() {
 }
 
 type PubType = 'paper' | 'brief' | 'commentary'
+
+type SlugCollection = 'publications' | 'convenings' | 'people' | 'videos'
+
+/**
+ * One document by slug, ignoring letter case: crawlers and some links lowercase
+ * a URL whose stored slug has capitals. An exact match is tried first. Errors
+ * are thrown, not turned into "not found", so a database hiccup is never shown
+ * (or cached) as a 404.
+ */
+async function findBySlug(collection: SlugCollection, slug: string, extra?: Where, depth?: number) {
+  const payload = await getPayloadClient()
+  let wanted = slug
+  try {
+    wanted = decodeURIComponent(slug)
+  } catch {
+    /* keep as given */
+  }
+  const run = async (match: Where, limit: number) =>
+    payload.find({
+      collection,
+      where: extra ? { and: [match, extra] } : match,
+      limit,
+      ...(depth !== undefined && { depth }),
+    } as any)
+  const exact = await run({ slug: { equals: wanted } }, 1)
+  if (exact.docs[0]) return exact.docs[0] as any
+  const loose = await run({ slug: { like: wanted } }, 10)
+  return (loose.docs as any[]).find((d) => String(d.slug).toLowerCase() === wanted.toLowerCase()) ?? null
+}
+
 
 export async function getPublications(opts: {
   type?: PubType
@@ -31,21 +62,10 @@ export async function getPublications(opts: {
   }
 }
 
-export async function getPublication(slug: string, type?: PubType) {
-  try {
-    const payload = await getPayloadClient()
-    const where: Where = { slug: { equals: slug } }
-    if (type) where.type = { equals: type }
-    const res = await payload.find({
-      collection: 'publications',
-      where,
-      limit: 1,
-    })
-    return res.docs[0] ?? null
-  } catch {
-    return null
-  }
-}
+export const getPublication = cache(async (slug: string, type?: PubType) => {
+  const extra: Where | undefined = type ? { type: { equals: type } } : undefined
+  return findBySlug('publications', slug, extra)
+})
 
 export async function getConvenings(opts: { limit?: number; upcoming?: boolean } = {}) {
   try {
@@ -65,20 +85,7 @@ export async function getConvenings(opts: { limit?: number; upcoming?: boolean }
   }
 }
 
-export async function getConvening(slug: string) {
-  try {
-    const payload = await getPayloadClient()
-    const res = await payload.find({
-      collection: 'convenings',
-      where: { slug: { equals: slug } },
-      limit: 1,
-      depth: 1,
-    })
-    return res.docs[0] ?? null
-  } catch {
-    return null
-  }
-}
+export const getConvening = cache(async (slug: string) => findBySlug('convenings', slug, undefined, 1))
 
 export async function getPeople(opts: { limit?: number } = {}) {
   try {
@@ -94,19 +101,7 @@ export async function getPeople(opts: { limit?: number } = {}) {
   }
 }
 
-export async function getPerson(slug: string) {
-  try {
-    const payload = await getPayloadClient()
-    const res = await payload.find({
-      collection: 'people',
-      where: { slug: { equals: slug } },
-      limit: 1,
-    })
-    return res.docs[0] ?? null
-  } catch {
-    return null
-  }
-}
+export const getPerson = cache(async (slug: string) => findBySlug('people', slug))
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function getGlobal(slug: string): Promise<Record<string, any> | null> {
@@ -136,19 +131,7 @@ export async function getVideos(opts: { limit?: number; pillar?: string } = {}) 
   }
 }
 
-export async function getVideo(slug: string) {
-  try {
-    const payload = await getPayloadClient()
-    const res = await payload.find({
-      collection: 'videos',
-      where: { slug: { equals: slug } },
-      limit: 1,
-    })
-    return res.docs[0] ?? null
-  } catch {
-    return null
-  }
-}
+export const getVideo = cache(async (slug: string) => findBySlug('videos', slug))
 
 export async function getPillarContent(code: string) {
   try {
@@ -243,8 +226,8 @@ export async function getAllVideos(opts: { pillar?: string } = {}): Promise<Site
 }
 
 /** One video by slug: an admin entry, or a channel upload ("yt-<id>"). */
-export async function getAnyVideo(slug: string): Promise<SiteVideo | null> {
+export const getAnyVideo = cache(async (slug: string): Promise<SiteVideo | null> => {
   const all = await getAllVideos()
   const wanted = normalizeSlug(slug)
   return all.find((v) => normalizeSlug(v.slug) === wanted) ?? null
-}
+})

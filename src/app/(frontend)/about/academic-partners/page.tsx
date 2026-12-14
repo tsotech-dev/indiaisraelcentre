@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/academic-partners',
   title: "Academic Partners",
   absoluteTitle: "Academic Partnership with O.P. Jindal Global University",
   description: "The India Israel Centre is established in academic partnership with the Centre for Israel Studies at O.P. Jindal Global University.",
@@ -40,7 +41,7 @@ export default async function AcademicPartnersPage() {
         eyebrow="About"
         title="Academic Partners"
         description="Institutional partnerships that anchor the Centre's research and teaching."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Academic Partners' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Academic Partners' }]}
       />
       <section className="bg-iic-paper border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-16">

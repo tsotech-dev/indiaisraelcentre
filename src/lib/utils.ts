@@ -14,7 +14,7 @@ export function truncate(str: string, length: number): string {
 }
 
 export function pillarPath(code: string): string {
-  return `/research/themes/${code}/`
+  return `/research/themes/${code}`
 }
 
 export function pillarLabel(code?: string | null): string {
@@ -28,7 +28,7 @@ export function publicationPath(type: string, slug: string): string {
     brief: 'briefs',
     commentary: 'commentary',
   }
-  return `/research/${typeMap[type] ?? 'papers'}/${slug}/`
+  return `/research/${typeMap[type] ?? 'papers'}/${slug.toLowerCase()}`
 }
 
 export function formatLabel(type: string): string {

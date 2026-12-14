@@ -4,6 +4,7 @@ import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/write-for-us',
   title: "Write For Us",
   absoluteTitle: "Write for Us: Submission Guidelines | India Israel Centre",
   description: "Writing submission guidelines for contributors to the India Israel Centre: scope, categories, submission procedure, citation standards and editorial process.",
@@ -59,7 +60,7 @@ export default function WriteForUsPage() {
         accent="saffron"
         eyebrow="Contribute"
         title="Writing Submission Guidelines"
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Write For Us' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Write For Us' }]}
       />
       <section className="bg-white border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-14 text-stone-700 leading-relaxed text-lg [&_p]:mb-5">

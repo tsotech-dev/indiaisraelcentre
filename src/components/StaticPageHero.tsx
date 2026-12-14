@@ -21,6 +21,10 @@ export default function StaticPageHero({
   crumbs,
   accent = 'saffron',
 }: Props) {
+  // Short page names ("Privacy", "Work with us.") make a thin H1; name the organisation too.
+  const bare = title.replace(/[\s.]+$/, '')
+  const h1 =
+    bare.length >= 20 ? title : `${bare} at the India Israel Centre${/\.\s*$/.test(title) ? '.' : ''}`
   return (
     <section className="relative bg-mesh border-b border-stone-200 overflow-hidden">
       <div
@@ -34,7 +38,7 @@ export default function StaticPageHero({
           / {eyebrow}
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900 mb-4 animate-fade-up delay-1">
-          {title}
+          {h1}
         </h1>
         {description && (
           <p className="text-lg md:text-xl text-stone-500 font-display italic font-light max-w-2xl animate-fade-up delay-2">

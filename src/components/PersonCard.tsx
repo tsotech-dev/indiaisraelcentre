@@ -37,7 +37,7 @@ export default function PersonCard({
       )}
       <div>
         <h3 className="text-sm font-semibold text-stone-900 group-hover:text-iic-accent transition-colors">
-          <Link href={`/about/people/${slug}/`}>{name}</Link>
+          <Link href={`/about/people/${slug.toLowerCase()}`}>{name}</Link>
         </h3>
         <p className="text-xs text-stone-600 mt-0.5">{role_at_centre}</p>
         {primary_affiliation && (

@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -8,6 +8,7 @@ import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/work-with-us',
   title: "Work with Us",
   absoluteTitle: "Work with Us | Fellowships at the India Israel Centre",
   description: "Fellowship, affiliation and employment routes at the India Israel Centre, and how to apply to work with the Centre on India-Israel research and programmes.",
@@ -34,7 +35,7 @@ export default async function WorkWithUsPage() {
         eyebrow="Affiliation"
         title="Work with us."
         description="Fellowship, affiliation, and employment routes at the India Israel Centre."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Work with us' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Work with us' }]}
       />
       <section className="bg-white border-b border-stone-200">
         <div className="max-w-5xl mx-auto px-6 py-14">

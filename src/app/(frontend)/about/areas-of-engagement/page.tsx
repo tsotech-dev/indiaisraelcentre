@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -8,6 +8,7 @@ import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/areas-of-engagement',
   title: "Areas of Engagement",
   absoluteTitle: "Areas of Engagement | India Israel Centre Programmes",
   description: "The Centre's work runs across five areas: Academic Dialogue, Policy Conversations, Public Dissemination, Research and Analysis, and Events and Roundtables.",
@@ -32,12 +33,12 @@ const DEFAULT_AREAS = [
   {
     label: 'Research and Analysis.',
     body: 'Long papers, policy briefs and commentary commissioned by the Centre, organised across the six thematic pillars and authored by researchers with subject-matter standing.',
-    href: '/research/',
+    href: '/research',
   },
   {
     label: 'Events and Roundtables.',
     body: "The Forum's convening programme, including closed-door roundtables, dialogues and public lectures.",
-    href: '/forum/',
+    href: '/forum',
   },
 ]
 
@@ -55,7 +56,7 @@ export default async function AreasOfEngagementPage() {
         eyebrow="About"
         title="Areas of Engagement"
         description="Five overlapping areas through which the Centre works."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Areas of Engagement' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Areas of Engagement' }]}
       />
       <section className="bg-iic-paper border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-16">

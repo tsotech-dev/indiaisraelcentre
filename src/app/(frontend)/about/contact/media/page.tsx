@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300
 
 import type { Metadata } from "next";
 import { pageMeta } from '@/lib/seo'
@@ -7,6 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import { getGlobal } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/contact/media',
   title: "Media Inquiries",
   absoluteTitle: "Media Inquiries | India Israel Centre Press and Media Team",
   description: "Press contact for the India Israel Centre: reach the media team for interview requests, expert comment, event coverage and press information.",

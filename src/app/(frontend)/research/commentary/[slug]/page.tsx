@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, articleJsonLd } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import PublicationDetailHero from '@/components/PublicationDetailHero'
 import CitationBlock from '@/components/CitationBlock'
@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: piece.abstract,
     fallbackDescription: `${piece.title}: a commentary from the India Israel Centre on the India-Israel bilateral relationship.`,
     type: 'article',
+    path: `/research/commentary/${piece.slug.toLowerCase()}`,
     openGraph: { publishedTime: piece.publishedDate },
   })
 }
@@ -49,15 +50,15 @@ export default async function CommentaryDetailPage({
   const pdfUrl =
     piece.pdf && typeof piece.pdf === 'object' && 'url' in piece.pdf ? piece.pdf.url : null
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'OpinionNewsArticle',
-    headline: piece.title,
+  const jsonLd = articleJsonLd({
+    type: 'OpinionNewsArticle',
+    title: piece.title,
+    description: piece.abstract,
+    path: `/research/commentary/${piece.slug.toLowerCase()}`,
     datePublished: piece.publishedDate,
-    author: piece.authors.map((a: { name: string }) => ({ '@type': 'Person', name: a.name })),
-    publisher: { '@type': 'Organization', name: 'India Israel Centre' },
-    url: `https://indiaisraelcentre.org/research/commentary/${piece.slug}/`,
-  }
+    dateModified: piece.updatedAt as string | undefined,
+    authors: piece.authors,
+  })
 
   return (
     <>
@@ -71,8 +72,8 @@ export default async function CommentaryDetailPage({
         pillarLabel={pillar}
         pillarCode={piece.pillar}
         crumbs={[
-          { label: 'Research', href: '/research/' },
-          { label: 'Commentary', href: '/research/commentary/' },
+          { label: 'Research', href: '/research' },
+          { label: 'Commentary', href: '/research/commentary' },
           { label: piece.title },
         ]}
       />

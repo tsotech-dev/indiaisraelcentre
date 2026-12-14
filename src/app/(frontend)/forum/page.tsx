@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from "next";
 import { pageMeta } from '@/lib/seo'
@@ -10,6 +10,7 @@ import { getConvenings, getGlobal } from "@/lib/payload";
 import { pillarLabel } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
+  path: '/forum',
   title: "The Forum",
   absoluteTitle: "The Forum | India Israel Centre Convenings and Roundtables",
   description: "The India Israel Centre's convening programme. Closed-door roundtables, dialogues and public lectures chaired by Professor Khinvraj Jangid.",
@@ -66,7 +67,7 @@ export default async function ForumPage() {
                 / The Forum
               </div>
               <h1 className="font-display text-5xl md:text-7xl font-bold leading-[1.02] tracking-tight mb-6 animate-fade-up delay-1">
-                The Forum
+                The India Israel Centre Forum
               </h1>
               <p className="font-display italic text-xl md:text-2xl text-stone-300 mb-8 animate-fade-up delay-2">
                 The Centre&rsquo;s convening programme.
@@ -171,7 +172,7 @@ export default async function ForumPage() {
                     {sig}
                   </div>
                   <Link
-                    href="/about/people/khinvraj-jangid/"
+                    href="/about/people/khinvraj-jangid"
                     className="text-sm font-sans font-semibold text-iic-navy underline-anim"
                   >
                     Full profile →
@@ -236,7 +237,7 @@ export default async function ForumPage() {
                 </h2>
               </div>
               <Link
-                href="/forum/archive/"
+                href="/forum/archive"
                 className="text-sm font-sans font-semibold text-iic-navy underline-anim"
               >
                 Full archive →

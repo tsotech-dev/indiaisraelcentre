@@ -3,9 +3,9 @@ import { getGlobal } from "@/lib/payload";
 
 const LINKS = [
   { label: "Return to the Centre's home", href: "/" },
-  { label: "Browse the Centre's research", href: "/research/" },
-  { label: "The Forum", href: "/forum/" },
-  { label: "About the Centre", href: "/about/" },
+  { label: "Browse the Centre's research", href: "/research" },
+  { label: "The Forum", href: "/forum" },
+  { label: "About the Centre", href: "/about" },
 ];
 
 export default async function NotFound() {

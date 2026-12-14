@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -7,6 +7,7 @@ import ContactForm from '@/components/ContactForm'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/partner-with-us',
   title: "Partner with Us",
   absoluteTitle: "Partner with Us | India Israel Centre Collaborations",
   description: "Explore institutional partnerships with the India Israel Centre and learn how organisations can collaborate on research, convenings and public programmes.",
@@ -28,7 +29,7 @@ export default async function PartnerPage() {
         eyebrow="Partnerships"
         title="Partner with us."
         description="Institutional partnerships with research centres, universities, think tanks, and foundations."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Partner with us' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Partner with us' }]}
       />
       <section className="bg-iic-paper border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-14 space-y-5 text-stone-700 leading-relaxed text-lg">

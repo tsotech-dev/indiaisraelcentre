@@ -1,11 +1,10 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300
 
 import PillarNavigatorGrid from "@/components/PillarNavigatorGrid";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Link from "next/link";
-import JsonLd from "@/components/JsonLd";
 import {
   getPublications,
   getConvenings,
@@ -13,7 +12,8 @@ import {
   getVideos,
 } from "@/lib/payload";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import HomeFaq from "@/components/HomeFaq";
+import { pageMeta, atLeast } from '@/lib/seo'
 import MediaMarquee from "@/components/MediaMarquee";
 import NewsBannerSlider, { type BannerSlide } from "@/components/NewsBannerSlider";
 import {
@@ -24,20 +24,8 @@ import {
   conveningFormatLabel,
 } from "@/lib/utils";
 
-const ORG_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "India Israel Centre",
-  url: "https://indiaisraelcentre.org",
-  description:
-    "An independent forum dedicated to rigorous academic inquiry, substantive policy engagement, and the informed public dissemination of knowledge concerning the bilateral relationship between India and Israel.",
-  sameAs: [
-    "https://x.com/indiaisraelctr",
-    "https://linkedin.com/company/india-israel-centre",
-  ],
-};
-
 export const metadata: Metadata = pageMeta({
+  path: '/',
   title: "India Israel Centre",
   absoluteTitle: "India Israel Centre | Independent Policy Research Forum",
   description:
@@ -67,7 +55,7 @@ export default async function HomePage() {
   const eyebrow =
     (home?.eyebrow as string | undefined) ??
     "An Independent Policy Research Forum";
-  const title = (home?.title as string | undefined) ?? "India Israel Centre";
+  const title = atLeast(home?.title, "India Israel Centre: Independent Policy Research");
   const subtitle =
     (home?.subtitle as string | undefined) ??
     "Advancing Scholarship and Policy on India-Israel Relations";
@@ -190,7 +178,7 @@ export default async function HomePage() {
                       </h2>
                     </div>
                     <Link
-                      href="/watch/"
+                      href="/watch"
                       className="shrink-0 text-sm font-sans font-semibold text-iic-saffron underline-anim"
                     >
                       All videos →
@@ -200,7 +188,7 @@ export default async function HomePage() {
                 <Reveal delay={100}>
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <Link
-                      href={`/watch/${v.slug}/`}
+                      href={`/watch/${String(v.slug).toLowerCase()}`}
                       className="lg:col-span-8 group block"
                     >
                       <div className="relative w-full aspect-video rounded-sm overflow-hidden ring-1 ring-white/10 bg-black">
@@ -244,7 +232,7 @@ export default async function HomePage() {
                         </p>
                       )}
                       <Link
-                        href={`/watch/${v.slug}/`}
+                        href={`/watch/${String(v.slug).toLowerCase()}`}
                         className="inline-flex items-center gap-2 text-sm font-sans font-semibold text-iic-saffron underline-anim"
                       >
                         Watch now →
@@ -256,7 +244,6 @@ export default async function HomePage() {
             </section>
           );
         })()}
-      <JsonLd data={ORG_JSONLD} />
       <div className="overflow-hidden">
         {/* ── 2. HERO ─────────────────────────────────────────────────────── */}
         <section className="relative bg-mesh border-b border-stone-200 overflow-hidden">
@@ -292,7 +279,7 @@ export default async function HomePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3 animate-fade-up delay-4">
               <Link
-                href="/about/"
+                href="/about"
                 className="inline-flex items-center gap-2 text-sm font-sans font-semibold bg-iic-navy text-white pl-5 pr-2 py-2 rounded-full hover:bg-iic-saffron transition-colors duration-300 group"
               >
                 About the Centre
@@ -301,7 +288,7 @@ export default async function HomePage() {
                 </span>
               </Link>
               <Link
-                href="/research/"
+                href="/research"
                 className="inline-flex items-center gap-2 text-sm font-sans font-semibold border border-stone-300 text-stone-700 px-5 py-2 rounded-full hover:border-iic-saffron hover:text-iic-saffron transition-colors"
               >
                 Browse the Research →
@@ -357,7 +344,7 @@ export default async function HomePage() {
                   </h2>
                 </div>
                 <Link
-                  href="/research/"
+                  href="/research"
                   className="shrink-0 text-sm font-sans font-semibold text-iic-navy underline-anim"
                 >
                   All publications →
@@ -406,7 +393,7 @@ export default async function HomePage() {
                     </div>
                     <div className="pt-5 mt-5 border-t border-stone-100">
                       <Link
-                        href="/research/"
+                        href="/research"
                         className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-widest text-iic-navy underline-anim"
                       >
                         View all →
@@ -429,7 +416,7 @@ export default async function HomePage() {
                         ? convenings.map((c) => (
                             <Link
                               key={c.id}
-                              href={`/forum/${c.slug}/`}
+                              href={`/forum/${String(c.slug).toLowerCase()}`}
                               className="group block py-4 last:pb-0"
                             >
                               <div className="text-[10px] font-sans uppercase tracking-wider text-iic-saffron mb-1">
@@ -449,7 +436,7 @@ export default async function HomePage() {
                     </div>
                     <div className="pt-5 mt-5 border-t border-stone-100">
                       <Link
-                        href="/forum/"
+                        href="/forum"
                         className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-widest text-iic-saffron-deep underline-anim"
                       >
                         The Forum →
@@ -472,7 +459,7 @@ export default async function HomePage() {
                         commentary.map((pub) => (
                           <Link
                             key={pub.id}
-                            href={`/research/commentary/${pub.slug}/`}
+                            href={`/research/commentary/${String(pub.slug).toLowerCase()}`}
                             className="group block py-4 first:pt-0 last:pb-0"
                           >
                             <div className="text-[10px] font-sans uppercase tracking-wider text-stone-400 mb-1">
@@ -498,7 +485,7 @@ export default async function HomePage() {
                     </div>
                     <div className="pt-5 mt-5 border-t border-stone-100">
                       <Link
-                        href="/research/commentary/"
+                        href="/research/commentary"
                         className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-widest text-iic-gold-deep underline-anim"
                       >
                         View all →
@@ -530,7 +517,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <Link
-                  href="/research/"
+                  href="/research"
                   className="shrink-0 text-sm font-sans font-semibold text-iic-navy underline-anim"
                 >
                   Browse all research →
@@ -588,7 +575,7 @@ export default async function HomePage() {
                   {CHAIR_QUOTE}
                 </blockquote>
                 <Link
-                  href="/about/people/khinvraj-jangid/"
+                  href="/about/people/khinvraj-jangid"
                   className="inline-flex items-center gap-2 text-sm font-sans font-semibold text-iic-saffron underline-anim"
                 >
                   Full profile →
@@ -633,7 +620,7 @@ export default async function HomePage() {
                       university.
                     </p>
                     <Link
-                      href="/about/academic-partners/"
+                      href="/about/academic-partners"
                       className="text-sm font-sans font-semibold text-iic-navy underline-anim"
                     >
                       More on the partnership →
@@ -693,6 +680,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        <HomeFaq />
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300
 
 import type { Metadata } from "next";
 import { pageMeta } from '@/lib/seo'
@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import { getGlobal } from "@/lib/payload";
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/contact',
   title: "Contact and Engagement",
   absoluteTitle: "Contact and Engagement | India Israel Centre \u2013 Get in Touch",
   description: "Contact the India Israel Centre \u2014 editorial inquiries, media inquiries, institutional partnerships, and fellowship routes.",
@@ -97,7 +98,7 @@ export default async function ContactPage() {
           <p className="text-sm text-stone-600 mt-10">
             For fellowship and affiliation routes, see{" "}
             <Link
-              href="/about/work-with-us/"
+              href="/about/work-with-us"
               className="text-iic-navy font-semibold underline-anim"
             >
               Work with us
@@ -107,7 +108,7 @@ export default async function ContactPage() {
           <p className="text-sm text-stone-600 mt-10">
             For editorial and media enquiries, email @{" "}
             <Link
-              href="/about/work-with-us/"
+              href="/about/work-with-us"
               className="text-iic-navy font-semibold underline-anim"
             >
               research@indiaisraelcentre.org

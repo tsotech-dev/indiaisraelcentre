@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import JsonLd from './JsonLd'
+import { absoluteUrl } from '@/lib/seo'
 
 interface Crumb {
   label: string
@@ -6,7 +8,19 @@ interface Crumb {
 }
 
 export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+  const trail = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i, all) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href && i < all.length - 1 && { item: absoluteUrl(c.href) }),
+    })),
+  }
   return (
+    <>
+    <JsonLd data={trail} />
     <nav aria-label="Breadcrumb" className="mb-8">
       <ol className="flex items-center gap-2 text-[11px] font-sans uppercase tracking-[0.14em]">
         {crumbs.map((crumb, i) => {
@@ -31,5 +45,6 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
         })}
       </ol>
     </nav>
+    </>
   )
 }

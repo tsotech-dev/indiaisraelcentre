@@ -17,7 +17,7 @@ export async function GET() {
 
     entries = result.docs.map((doc) => {
       const path = publicationPath(doc.type as string, doc.slug as string)
-      return `<url><loc>${base}${path}</loc><lastmod>${new Date(doc.updatedAt).toISOString().split('T')[0]}</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>`
+      return `<url><loc>${base}${path.replace(/\/+$/, '').toLowerCase()}</loc><lastmod>${new Date(doc.updatedAt).toISOString().split('T')[0]}</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>`
     })
   } catch {
     // Database may not be seeded yet; return empty sitemap

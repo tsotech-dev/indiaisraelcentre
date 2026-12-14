@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, articleJsonLd } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import PublicationDetailHero from '@/components/PublicationDetailHero'
 import CitationBlock from '@/components/CitationBlock'
@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: brief.abstract,
     fallbackDescription: `${brief.title}: a brief from the India Israel Centre on the India-Israel bilateral relationship.`,
     type: 'article',
+    path: `/research/briefs/${brief.slug.toLowerCase()}`,
   })
 }
 
@@ -48,16 +49,15 @@ export default async function BriefDetailPage({
   const pdfUrl =
     brief.pdf && typeof brief.pdf === 'object' && 'url' in brief.pdf ? brief.pdf.url : null
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: brief.title,
+  const jsonLd = articleJsonLd({
+    type: 'Article',
+    title: brief.title,
     description: brief.abstract,
+    path: `/research/briefs/${brief.slug.toLowerCase()}`,
     datePublished: brief.publishedDate,
-    author: brief.authors.map((a: { name: string }) => ({ '@type': 'Person', name: a.name })),
-    publisher: { '@type': 'Organization', name: 'India Israel Centre' },
-    url: `https://indiaisraelcentre.org/research/briefs/${brief.slug}/`,
-  }
+    dateModified: brief.updatedAt as string | undefined,
+    authors: brief.authors,
+  })
 
   return (
     <>
@@ -71,8 +71,8 @@ export default async function BriefDetailPage({
         pillarLabel={pillar}
         pillarCode={brief.pillar}
         crumbs={[
-          { label: 'Research', href: '/research/' },
-          { label: 'Briefs', href: '/research/briefs/' },
+          { label: 'Research', href: '/research' },
+          { label: 'Briefs', href: '/research/briefs' },
           { label: brief.title },
         ]}
       />

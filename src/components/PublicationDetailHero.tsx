@@ -60,7 +60,7 @@ export default function PublicationDetailHero({
             {m.label}
           </span>
           <Link
-            href={`/research/themes/${pillarCode}/`}
+            href={`/research/themes/${pillarCode}`}
             className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] text-stone-400 hover:text-iic-saffron transition-colors"
           >
             {pillarLabel}

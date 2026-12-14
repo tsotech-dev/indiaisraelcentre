@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -24,18 +24,19 @@ export async function generateMetadata({
   const pillar = PILLARS.find((p) => p.code === code)
   if (!pillar) return {}
   const SHORT: Record<string, string> = {
-    identity: 'Identity and Heritage',
-    governance: 'Democratic Governance',
-    security: 'Security and Strategy',
-    technology: 'Innovation Corridor',
-    development: 'Inclusive Development',
-    culture: 'Shared Heritage',
+    identity: 'India-Israel Civilizational Ties and Identity',
+    governance: 'India-Israel Democracy and Governance',
+    security: 'India-Israel Defence and Security Cooperation',
+    technology: 'India-Israel Technology and Innovation',
+    development: 'India-Israel Agriculture, Water and Development',
+    culture: 'India-Israel Cultural and Heritage Ties',
   }
   return pageMeta({
     title: SHORT[pillar.code] ?? pillar.label,
     qualifier: 'Research Theme',
     description: pillar.shortFraming,
     fallbackDescription: `${pillar.label}: research from the India Israel Centre on this theme in the India-Israel relationship.`,
+    path: `/research/themes/${pillar.code}`,
   })
 }
 
@@ -87,8 +88,8 @@ export default async function PillarPage({
         <div className="relative max-w-7xl mx-auto px-6 pt-12 pb-0 overflow-hidden">
           <Breadcrumbs
             crumbs={[
-              { label: 'Research', href: '/research/' },
-              { label: 'Themes', href: '/research/' },
+              { label: 'Research', href: '/research' },
+              { label: 'Themes', href: '/research' },
               { label: pillar.label },
             ]}
           />
@@ -135,7 +136,7 @@ export default async function PillarPage({
                 Publications in this pillar
               </h2>
               <Link
-                href="/research/"
+                href="/research"
                 className="text-sm font-sans font-semibold text-iic-navy underline-anim"
               >
                 All research →

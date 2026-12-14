@@ -3,7 +3,7 @@ import { PILLARS } from '@/lib/pillars'
 
 function url(loc: string, priority = '0.8', changefreq = 'monthly') {
   const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://indiaisraelcentre.org'
-  return `<url><loc>${base}${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
+  return `<url><loc>${base}${loc.replace(/\/+$/, '')}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
 }
 
 export async function GET() {

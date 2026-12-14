@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -8,6 +8,7 @@ import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
 
 export const metadata: Metadata = pageMeta({
+  path: '/about/strategic-objective',
   title: "Strategic Objective",
   absoluteTitle: "Strategic Objective | India Israel Centre \u2013 Policy Research",
   description: "The India Israel Centre's strategic objective: consolidate and advance the India-Israel bilateral relationship through sustained academic inquiry and informed public discourse.",
@@ -31,7 +32,7 @@ export default async function StrategicObjectivePage() {
         eyebrow="About"
         title="Strategic Objective"
         description="What the Centre is for."
-        crumbs={[{ label: 'About', href: '/about/' }, { label: 'Strategic Objective' }]}
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Strategic Objective' }]}
       />
       <section className="bg-iic-paper border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-16 space-y-6 text-stone-700 leading-relaxed text-lg">
@@ -41,15 +42,15 @@ export default async function StrategicObjectivePage() {
           <Reveal delay={100}>
             <p>
               The Centre pursues this objective through its{' '}
-              <Link href="/research/" className="text-iic-navy font-semibold underline-anim">
+              <Link href="/research" className="text-iic-navy font-semibold underline-anim">
                 research programme
               </Link>
               , its{' '}
-              <Link href="/forum/" className="text-iic-navy font-semibold underline-anim">
+              <Link href="/forum" className="text-iic-navy font-semibold underline-anim">
                 convening work
               </Link>{' '}
               under the Forum, and its public-dissemination work across the six{' '}
-              <Link href="/research/" className="text-iic-navy font-semibold underline-anim">
+              <Link href="/research" className="text-iic-navy font-semibold underline-anim">
                 thematic pillars
               </Link>{' '}
               that organise the Centre&rsquo;s intellectual life.

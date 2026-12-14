@@ -16,6 +16,41 @@ const DEFAULT_DESCRIPTION =
 const DESCRIPTION_PAD =
   ' Published by the India Israel Centre, an independent forum for academic dialogue and policy research on India-Israel relations.'
 
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://indiaisraelcentre.org').replace(/\/+$/, '')
+export const ORG_ID = `${SITE_URL}/#organization`
+const DEFAULT_OG_IMAGE = '/logo/iic_logo_navy.png'
+
+/** Absolute URL for a site path, with no trailing slash (the form the site serves). */
+export function absoluteUrl(path = '/'): string {
+  const p = path.startsWith('/') ? path : `/${path}`
+  const clean = p.replace(/\/+$/, '')
+  return clean ? `${SITE_URL}${clean}` : SITE_URL
+}
+
+/** `value` when it is a string of at least `min` characters, otherwise `fallback`. */
+export function atLeast(value: unknown, fallback: string, min = 20): string {
+  const v = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : ''
+  return v.length >= min ? v : fallback
+}
+
+/**
+ * Splits a long heading at its first natural break (": ", " | ", " – "…) so the
+ * main part reads as an H1 and the rest as a subtitle. Short or unsplittable
+ * headings come back whole.
+ */
+export function splitHeading(title: string, max = 60, min = 20): { main: string; sub?: string } {
+  const t = title.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return { main: t }
+  for (const sep of [': ', ' | ', ' \u2013 ', ' \u2014 ', ' - ', '? ']) {
+    const i = t.indexOf(sep)
+    if (i < 0) continue
+    const main = t.slice(0, i + (sep === '? ' ? 1 : 0)).trim()
+    const sub = t.slice(i + sep.length).trim()
+    if (main.length >= min && main.length <= max && sub) return { main, sub }
+  }
+  return { main: t }
+}
+
 /** Appended to short titles, shortest first, until the title is long enough. */
 const TAGLINES = [
   ' – Policy Research',
@@ -60,7 +95,9 @@ function clip(text: string, max: number, min = 0): string {
  * drops the site name and, last, shortens the base.
  */
 export function seoTitle(base: string, qualifier?: string): string {
-  const t = base.replace(/\s+/g, ' ').trim()
+  const full = base.replace(/\s+/g, ' ').trim()
+  // A long page name is cut at its natural break, not mid-word with an ellipsis.
+  const t = full.length > TITLE_MAX ? splitHeading(full, TITLE_MAX, 8).main : full
   const q = qualifier?.replace(/\s+/g, ' ').trim()
   const suffix = ` | ${SITE_NAME}`
 
@@ -112,23 +149,82 @@ interface PageMetaInput {
   type?: OgType
   /** Extra Open Graph fields, e.g. publishedTime / authors for articles. */
   openGraph?: { publishedTime?: string; authors?: string[] }
+  /** Site path of this page (e.g. "/forum/archive"); sets the canonical URL. */
+  path?: string
+  /** Social-share image: a site path or absolute URL. */
+  image?: string
 }
 
 /** title + description + Open Graph + Twitter, all consistent and within limits. */
 export function pageMeta(input: PageMetaInput): Metadata {
   const title = input.absoluteTitle ?? seoTitle(input.title, input.qualifier)
   const description = seoDescription(input.description, input.fallbackDescription)
+  const url = input.path !== undefined ? absoluteUrl(input.path) : undefined
+  const image = input.image || DEFAULT_OG_IMAGE
   return {
     title: { absolute: title },
     description,
+    ...(url && { alternates: { canonical: url, types: { 'application/rss+xml': '/feed.xml' } } }),
     openGraph: {
       type: input.type ?? 'website',
       siteName: SITE_NAME,
       locale: 'en_US',
       title,
       description,
+      ...(url && { url }),
+      images: [{ url: image }],
       ...input.openGraph,
     } as Metadata['openGraph'],
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  }
+}
+
+type ArticleKind = 'Article' | 'OpinionNewsArticle' | 'ScholarlyArticle'
+
+/** schema.org article for a publication page, tied to the Centre as publisher. */
+export function articleJsonLd(input: {
+  type: ArticleKind
+  title: string
+  description?: unknown
+  path: string
+  datePublished?: string
+  dateModified?: string
+  authors?: { name: string }[]
+  image?: string
+  keywords?: string
+  /** A DOI or other persistent identifier URL. */
+  doi?: string
+}) {
+  const url = absoluteUrl(input.path)
+  const description = plainText(input.description).replace(/\s+/g, ' ').trim()
+  return {
+    '@context': 'https://schema.org',
+    '@type': input.type,
+    '@id': `${url}#article`,
+    headline: input.title.replace(/\s+/g, ' ').trim().slice(0, 110),
+    ...(description && { description: description.slice(0, 300) }),
+    ...(input.datePublished && { datePublished: input.datePublished, dateModified: input.dateModified ?? input.datePublished }),
+    author: (input.authors ?? []).map((a) => ({ '@type': 'Person', name: a.name })),
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    image: input.image ?? absoluteUrl(DEFAULT_OG_IMAGE),
+    ...(input.keywords && { keywords: input.keywords }),
+    ...(input.doi && { sameAs: input.doi }),
+  }
+}
+
+/** FAQPage structured data. Only use with questions that are shown on the page as visible text. */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
   }
 }

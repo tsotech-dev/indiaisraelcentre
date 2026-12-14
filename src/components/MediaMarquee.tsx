@@ -169,7 +169,7 @@ export default function MediaMarquee() {
                   key={i}
                   href={item.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={`Read coverage on ${item.name}`}
                   className="flex items-center px-10 py-4 opacity-70 hover:opacity-100 transition-opacity duration-200 shrink-0"
                   style={{ textDecoration: 'none' }}

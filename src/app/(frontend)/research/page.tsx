@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300
 
 import type { Metadata } from "next";
 import { pageMeta } from '@/lib/seo'
@@ -18,6 +18,7 @@ const FORMAT_ACCENTS = [
 ] as const;
 
 export const metadata: Metadata = pageMeta({
+  path: '/research',
   title: "Research and Publications",
   absoluteTitle: "Research and Publications | India Israel Centre Analysis",
   description: "Browse the India Israel Centre's publications across six thematic pillars \u2014 Papers, Briefs, and Commentary on the India-Israel bilateral relationship.",
@@ -70,7 +71,8 @@ export default async function ResearchPage() {
         />
         <div className="relative max-w-5xl mx-auto px-6 pt-24 md:pt-32 pb-16">
           <h1 className="font-display text-5xl md:text-7xl font-bold leading-[0.98] tracking-tight text-stone-900 mb-6 animate-fade-up delay-1">
-            Research
+            Research{' '}
+            <span className="italic font-light text-stone-500">on India-Israel relations</span>
           </h1>
           <p className="text-lg md:text-xl text-stone-600 leading-relaxed max-w-3xl animate-fade-up delay-2">
             The Centre&rsquo;s research is organised around six thematic pillars
@@ -133,7 +135,7 @@ export default async function ResearchPage() {
             </p>
           </div>
           <Link
-            href="/about/write-for-us/"
+            href="/about/write-for-us"
             className="group inline-flex items-center gap-2 self-start md:self-auto whitespace-nowrap text-[11px] font-sans font-bold uppercase tracking-[0.15em] bg-iic-saffron text-white px-6 py-3 rounded-full hover:bg-iic-saffron-deep transition-colors"
           >
             Submission guidelines

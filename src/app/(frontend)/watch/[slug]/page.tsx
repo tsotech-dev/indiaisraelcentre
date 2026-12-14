@@ -1,15 +1,16 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 import type { Metadata } from "next";
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, splitHeading, absoluteUrl, plainText, ORG_ID, SITE_NAME } from '@/lib/seo'
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
-import { getAnyVideo, getAllVideos } from "@/lib/payload";
-import { pillarLabel, formatDate } from "@/lib/utils";
+import { getAnyVideo, getAllVideos, getPublications } from "@/lib/payload";
+import { PILLARS } from "@/lib/pillars";
+import { pillarLabel, formatDate, publicationPath } from "@/lib/utils";
 
 function youtubeId(url: string): string | null {
   const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
@@ -36,9 +37,12 @@ export async function generateMetadata({
   return pageMeta({
     title: video.title,
     qualifier: "Video",
-    description: video.description,
+    // The title leads, so two uploads with the same YouTube description still get distinct snippets.
+    description: `${video.title}. ${plainText(video.description)}`,
     fallbackDescription: `${video.title}: a video from the India Israel Centre, covering the India-Israel relationship.`,
     type: "video.other",
+    path: `/watch/${video.slug.toLowerCase()}`,
+    image: video.thumbnailUrl || undefined,
   });
 }
 
@@ -56,10 +60,14 @@ export default async function WatchDetailPage({
   });
   const others = related.filter((v) => v.slug !== video.slug).slice(0, 2);
 
+  const pillar = PILLARS.find((p) => p.code === video.pillar);
+  const readings = video.pillar ? (await getPublications({ pillar: video.pillar, limit: 3 })) : [];
+
   const videoUrl = video.videoUrl;
   const thumbUrl = video.thumbnailUrl;
 
-  const pageUrl = `https://indiaisraelcentre.org/watch/${video.slug}/`;
+  const pageUrl = absoluteUrl(`/watch/${video.slug.toLowerCase()}`);
+  const heading = splitHeading(video.title);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -68,8 +76,11 @@ export default async function WatchDetailPage({
     description: video.description,
     uploadDate: video.date,
     url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: "en",
     ...(thumbUrl && { thumbnailUrl: thumbUrl }),
-    publisher: { "@type": "Organization", name: "India Israel Centre" },
+    ...(videoUrl && { embedUrl: embedUrl(videoUrl) }),
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
   };
 
   return (
@@ -95,8 +106,11 @@ export default async function WatchDetailPage({
             {video.pillar && pillarLabel(video.pillar)}
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-bold leading-[1.02] tracking-tight text-stone-900 max-w-3xl">
-            {video.title}
+            {heading.main}
           </h1>
+          {heading.sub && (
+            <p className="mt-3 text-xl text-stone-600 font-display max-w-3xl">{heading.sub}</p>
+          )}
           <p className="mt-3 text-stone-500 font-display italic">
             {formatDate(video.date)}
           </p>
@@ -157,7 +171,7 @@ export default async function WatchDetailPage({
                       Pillar
                     </div>
                     <Link
-                      href={`/research/themes/${video.pillar}/`}
+                      href={`/research/themes/${video.pillar}`}
                       className="text-sm text-iic-navy underline-anim"
                     >
                       {pillarLabel(video.pillar)}
@@ -167,6 +181,42 @@ export default async function WatchDetailPage({
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white border-b border-stone-200">
+        <div className="max-w-3xl mx-auto px-6 py-14">
+          <h2 className="font-display text-2xl font-bold text-stone-900 mb-4">About this video</h2>
+          <p className="text-stone-700 leading-relaxed">
+            This recording was published by the India Israel Centre on {formatDate(video.date)}.
+            {pillar ? (
+              <> It belongs to the research pillar {pillar.label}, which examines {pillar.shortFraming.charAt(0).toLowerCase() + pillar.shortFraming.slice(1)}</>
+            ) : (
+              <> It forms part of the Centre&apos;s work on the India-Israel bilateral relationship.</>
+            )}{" "}
+            The India Israel Centre is an independent forum for academic inquiry and policy engagement, working in
+            partnership with the Centre for Israel Studies at O.P. Jindal Global University. Explore{" "}
+            <Link href="/research" className="text-iic-navy underline-anim">our research</Link>, the{" "}
+            <Link href="/forum" className="text-iic-navy underline-anim">Forum</Link> or{" "}
+            <Link href="/watch" className="text-iic-navy underline-anim">more videos</Link>.
+          </p>
+          {readings.length > 0 && (
+            <>
+              <h3 className="font-display text-lg font-bold text-stone-900 mt-8 mb-3">Related reading</h3>
+              <ul className="space-y-2 list-disc pl-5 text-stone-700">
+                {readings.map((r) => (
+                  <li key={String(r.id)}>
+                    <Link
+                      href={publicationPath(String(r.type), String(r.slug)).replace(/\/+$/, "").toLowerCase()}
+                      className="text-iic-navy underline-anim"
+                    >
+                      {String(r.title)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
 
@@ -184,14 +234,14 @@ export default async function WatchDetailPage({
                 return (
                   <Reveal key={v.id} delay={i * 80}>
                     <Link
-                      href={`/watch/${v.slug}/`}
+                      href={`/watch/${String(v.slug).toLowerCase()}`}
                       className="group flex gap-4 bg-iic-paper border border-stone-200 rounded-xl overflow-hidden hover-lift hover:border-iic-navy/30 transition-colors p-4"
                     >
                       <div className="relative w-32 shrink-0 aspect-video rounded-sm overflow-hidden bg-iic-ink">
                         {t && (
                           <Image
                             src={t}
-                            alt={v.title}
+                            alt={v.title.slice(0, 110)}
                             fill
                             className="object-cover"
                             sizes="128px"

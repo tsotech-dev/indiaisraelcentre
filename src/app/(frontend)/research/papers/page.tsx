@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
@@ -11,6 +11,7 @@ import { getPublications, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
 
 export const metadata: Metadata = pageMeta({
+  path: '/research/papers',
   title: "Research Papers",
   absoluteTitle: "Research Papers on India-Israel Ties | India Israel Centre",
   description: "Extended analytical scholarship from the India Israel Centre: research papers on the India-Israel bilateral relationship across six thematic pillars.",
@@ -29,7 +30,7 @@ export default async function PapersPage() {
         eyebrow="Papers"
         title="Papers"
         description={(c?.description as string | undefined) ?? "Long-form research from the Centre. Each Paper carries an abstract, downloadable PDF, citation blocks in major academic formats, and structured metadata supporting indexing by Google Scholar and major citation managers."}
-        crumbs={[{ label: 'Research', href: '/research/' }, { label: 'Papers' }]}
+        crumbs={[{ label: 'Research', href: '/research' }, { label: 'Papers' }]}
       />
       <section className="bg-iic-paper">
         <div className="max-w-7xl mx-auto px-6 py-14">

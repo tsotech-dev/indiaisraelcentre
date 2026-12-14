@@ -8,6 +8,7 @@ export async function GET() {
   <sitemap><loc>${base}/sitemap-publications.xml</loc></sitemap>
   <sitemap><loc>${base}/sitemap-convenings.xml</loc></sitemap>
   <sitemap><loc>${base}/sitemap-people.xml</loc></sitemap>
+  <sitemap><loc>${base}/sitemap-videos.xml</loc></sitemap>
 </sitemapindex>`
   return new NextResponse(xml, {
     headers: { 'Content-Type': 'application/xml' },
