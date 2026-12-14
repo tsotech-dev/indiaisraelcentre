@@ -10,6 +10,7 @@ import FilterBar from "@/components/FilterBar";
 import Link from "next/link";
 import { getPublications, getGlobal } from "@/lib/payload";
 import { pillarLabel } from "@/lib/utils";
+import PageSchema from '@/components/PageSchema'
 
 const FORMAT_ACCENTS = [
   "bg-iic-navy",
@@ -27,21 +28,21 @@ export const metadata: Metadata = pageMeta({
 const FORMATS = [
   {
     code: "paper",
-    label: "Papers",
+    label: "Research Papers",
     href: "/research/papers/",
     body: "Extended analytical scholarship. Peer-reviewable arguments built from primary sources.",
     accent: "navy",
   },
   {
     code: "brief",
-    label: "Briefs",
+    label: "Policy Briefs",
     href: "/research/briefs/",
     body: "Policy-oriented synthesis for working professionals. Short, sourced, decisive.",
     accent: "saffron",
   },
   {
     code: "commentary",
-    label: "Commentary",
+    label: "Expert Commentary",
     href: "/research/commentary/",
     body: "Timely essays and analytical reactions to current questions on the relationship.",
     accent: "gold",
@@ -206,6 +207,7 @@ export default async function ResearchPage() {
           </Reveal>
         </div>
       </section>
+      <PageSchema path="/research" type="CollectionPage" />
     </>
   );
 }

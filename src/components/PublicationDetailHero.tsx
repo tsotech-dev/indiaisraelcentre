@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Breadcrumbs from './Breadcrumbs'
 import AuthorByline from './AuthorByline'
+import { splitHeading } from '@/lib/seo'
 
 type FormatType = 'paper' | 'brief' | 'commentary'
 
@@ -45,6 +46,7 @@ export default function PublicationDetailHero({
   crumbs,
 }: Props) {
   const m = FORMAT_META[type]
+  const heading = splitHeading(title)
   return (
     <section className="relative bg-mesh border-b border-stone-200 overflow-hidden">
       <div
@@ -67,9 +69,13 @@ export default function PublicationDetailHero({
           </Link>
         </div>
 
-        <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900 mb-8 animate-fade-up delay-1">
-          {title}
+        <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900 mb-4 animate-fade-up delay-1">
+          {heading.main}
         </h1>
+        {heading.sub && (
+          <p className="font-display text-xl md:text-2xl text-stone-600 mb-8 animate-fade-up delay-1">{heading.sub}</p>
+        )}
+        {!heading.sub && <div className="mb-4" />}
 
         <div className="animate-fade-up delay-2">
           <AuthorByline authors={authors} date={publishedDate} />

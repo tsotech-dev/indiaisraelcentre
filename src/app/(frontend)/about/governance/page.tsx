@@ -5,6 +5,8 @@ import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/governance',
@@ -68,6 +70,8 @@ export default async function GovernancePage() {
           <p className="text-xs font-sans text-stone-400 mt-6 italic">Board composition to be populated prior to launch.</p>
         </div>
       </section>
+      <ContextBlock variant="about" />
+      <PageSchema path="/about/governance" type="WebPage" />
     </>
   )
 }

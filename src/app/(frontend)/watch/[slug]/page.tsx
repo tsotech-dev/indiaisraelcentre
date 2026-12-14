@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { getAnyVideo, getAllVideos, getPublications } from "@/lib/payload";
 import { PILLARS } from "@/lib/pillars";
 import { pillarLabel, formatDate, publicationPath } from "@/lib/utils";
+import ContextBlock from '@/components/ContextBlock'
 
 function youtubeId(url: string): string | null {
   const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
@@ -67,7 +68,7 @@ export default async function WatchDetailPage({
   const thumbUrl = video.thumbnailUrl;
 
   const pageUrl = absoluteUrl(`/watch/${video.slug.toLowerCase()}`);
-  const heading = splitHeading(video.title);
+  const heading = splitHeading(video.title, 52);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -273,6 +274,7 @@ export default async function WatchDetailPage({
           </div>
         </section>
       )}
+      <ContextBlock variant="video" />
     </>
   );
 }

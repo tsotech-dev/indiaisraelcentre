@@ -6,6 +6,8 @@ import StaticPageHero from '@/components/StaticPageHero'
 import ContactForm from '@/components/ContactForm'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/work-with-us',
@@ -80,6 +82,8 @@ export default async function WorkWithUsPage() {
           <ContactForm type="work" />
         </div>
       </section>
+      <ContextBlock variant="contact" />
+      <PageSchema path="/about/work-with-us" type="WebPage" />
     </>
   )
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { conveningFormatLabel } from '@/lib/utils'
+import { splitHeading } from '@/lib/seo'
 
 interface ConveningCardProps {
   title: string
@@ -22,6 +23,7 @@ export default function ConveningCard({
 }: ConveningCardProps) {
   const d = new Date(eventDate)
   const day = d.getDate().toString().padStart(2, '0')
+  const heading = splitHeading(title)
   const month = MONTHS[d.getMonth()]
   const year = d.getFullYear()
 
@@ -56,8 +58,9 @@ export default function ConveningCard({
           )}
         </div>
         <h3 className={`${compact ? 'text-base' : 'text-lg'} font-display font-semibold text-stone-900 leading-snug group-hover:text-iic-navy transition-colors`}>
-          {title}
+          {heading.main}
         </h3>
+        {heading.sub && <p className="mt-1 text-sm text-stone-500 leading-snug">{heading.sub}</p>}
       </div>
     </Link>
   )

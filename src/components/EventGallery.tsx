@@ -189,8 +189,8 @@ export default function EventGallery({
               alt={current.alt}
               fill
               className="object-contain"
-              sizes="100vw"
-              quality={90}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              quality={80}
               priority
             />
           </div>

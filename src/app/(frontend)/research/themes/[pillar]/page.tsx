@@ -10,6 +10,7 @@ import Reveal from '@/components/Reveal'
 import { PILLARS } from '@/lib/pillars'
 import JsonLd from '@/components/JsonLd'
 import { getPublications, getPillarContent } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
 
 export function generateStaticParams() {
   return PILLARS.map((p) => ({ pillar: p.code }))
@@ -197,6 +198,7 @@ export default async function PillarPage({
           </Link>
         </div>
       </section>
+      <ContextBlock variant="research" />
     </>
   )
 }

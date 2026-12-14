@@ -11,6 +11,7 @@ import Reveal from '@/components/Reveal'
 import JsonLd from '@/components/JsonLd'
 import { getPublication, getPublications } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
+import ContextBlock from '@/components/ContextBlock'
 
 export async function generateMetadata({
   params,
@@ -27,6 +28,13 @@ export async function generateMetadata({
     fallbackDescription: `${brief.title}: a brief from the India Israel Centre on the India-Israel bilateral relationship.`,
     type: 'article',
     path: `/research/briefs/${brief.slug.toLowerCase()}`,
+    openGraph: {
+      publishedTime: brief.publishedDate,
+      authors: Array.isArray(brief.authors) ? brief.authors.map((a: { name: string }) => a.name) : undefined,
+      section: pillarLabel(brief.pillar),
+      tags: [pillarLabel(brief.pillar)],
+      modifiedTime: brief.updatedAt as string | undefined,
+    },
   })
 }
 
@@ -191,6 +199,7 @@ export default async function BriefDetailPage({
           </div>
         </section>
       )}
+      <ContextBlock variant="research" />
     </>
   )
 }

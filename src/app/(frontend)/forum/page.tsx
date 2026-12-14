@@ -8,6 +8,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { getConvenings, getGlobal } from "@/lib/payload";
 import { pillarLabel } from "@/lib/utils";
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/forum',
@@ -260,6 +261,7 @@ export default async function ForumPage() {
             </div>
         </div>
       </section>
+      <PageSchema path="/forum" type="CollectionPage" />
     </>
   );
 }

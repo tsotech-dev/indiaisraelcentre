@@ -9,6 +9,7 @@ import { Suspense } from 'react'
 import FilterBar from '@/components/FilterBar'
 import { getConvenings, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/forum/archive',
@@ -73,6 +74,7 @@ export default async function ForumArchivePage() {
           )}
         </div>
       </section>
+      <PageSchema path="/forum/archive" type="CollectionPage" />
     </>
   )
 }

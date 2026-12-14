@@ -18,7 +18,7 @@ const DESCRIPTION_PAD =
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://indiaisraelcentre.org').replace(/\/+$/, '')
 export const ORG_ID = `${SITE_URL}/#organization`
-const DEFAULT_OG_IMAGE = '/logo/iic_logo_navy.png'
+export const DEFAULT_OG_IMAGE = '/logo/iic_logo_navy.png'
 
 /** Absolute URL for a site path, with no trailing slash (the form the site serves). */
 export function absoluteUrl(path = '/'): string {
@@ -38,7 +38,12 @@ export function atLeast(value: unknown, fallback: string, min = 20): string {
  * main part reads as an H1 and the rest as a subtitle. Short or unsplittable
  * headings come back whole.
  */
-export function splitHeading(title: string, max = 60, min = 20): { main: string; sub?: string } {
+export function splitHeading(
+  title: string,
+  max = 60,
+  min = 20,
+  wordBreak = true,
+): { main: string; sub?: string } {
   const t = title.replace(/\s+/g, ' ').trim()
   if (t.length <= max) return { main: t }
   for (const sep of [': ', ' | ', ' \u2013 ', ' \u2014 ', ' - ', '? ']) {
@@ -48,7 +53,16 @@ export function splitHeading(title: string, max = 60, min = 20): { main: string;
     const sub = t.slice(i + sep.length).trim()
     if (main.length >= min && main.length <= max && sub) return { main, sub }
   }
-  return { main: t }
+  if (!wordBreak) return { main: t }
+  // No natural break: cut before a connecting word, else at the last space that fits.
+  const window = t.slice(0, max + 1)
+  let cut = -1
+  for (const m of window.matchAll(/ (and|&|in|of|with|for|to|among|on|from|as|while|that) /gi)) {
+    if (m.index !== undefined && m.index >= min) cut = m.index
+  }
+  if (cut < 0) cut = window.lastIndexOf(' ')
+  if (cut < min) return { main: t }
+  return { main: t.slice(0, cut).trim(), sub: t.slice(cut).trim() }
 }
 
 /** Appended to short titles, shortest first, until the title is long enough. */
@@ -97,7 +111,7 @@ function clip(text: string, max: number, min = 0): string {
 export function seoTitle(base: string, qualifier?: string): string {
   const full = base.replace(/\s+/g, ' ').trim()
   // A long page name is cut at its natural break, not mid-word with an ellipsis.
-  const t = full.length > TITLE_MAX ? splitHeading(full, TITLE_MAX, 8).main : full
+  const t = full.length > TITLE_MAX ? splitHeading(full, TITLE_MAX, 8, false).main : full
   const q = qualifier?.replace(/\s+/g, ' ').trim()
   const suffix = ` | ${SITE_NAME}`
 
@@ -110,6 +124,8 @@ export function seoTitle(base: string, qualifier?: string): string {
   const candidates = ['', ...TAGLINES].flatMap(forms).filter(Boolean)
 
   const fits = candidates.find((c) => c.length >= TITLE_MIN && c.length <= TITLE_MAX)
+  // A title that would repeat the page heading word for word gets a short brand tag.
+  if (fits === full && full.length + 6 <= TITLE_MAX) return `${full} | IIC`
   if (fits) return fits
   if (t.length > TITLE_MAX) return clip(t, TITLE_MAX, TITLE_MIN)
   // Nothing lands in range: use the longest candidate that is not too long.
@@ -148,7 +164,7 @@ interface PageMetaInput {
   fallbackDescription?: string
   type?: OgType
   /** Extra Open Graph fields, e.g. publishedTime / authors for articles. */
-  openGraph?: { publishedTime?: string; authors?: string[] }
+  openGraph?: { publishedTime?: string; modifiedTime?: string; authors?: string[]; section?: string; tags?: string[] }
   /** Site path of this page (e.g. "/forum/archive"); sets the canonical URL. */
   path?: string
   /** Social-share image: a site path or absolute URL. */
@@ -160,7 +176,14 @@ export function pageMeta(input: PageMetaInput): Metadata {
   const title = input.absoluteTitle ?? seoTitle(input.title, input.qualifier)
   const description = seoDescription(input.description, input.fallbackDescription)
   const url = input.path !== undefined ? absoluteUrl(input.path) : undefined
-  const image = input.image || DEFAULT_OG_IMAGE
+  // Pages without their own photo get a generated card carrying the page title.
+  const generated = `/og?title=${encodeURIComponent(input.title.replace(/\s+/g, ' ').trim().slice(0, 120))}${
+    input.qualifier ? `&label=${encodeURIComponent(input.qualifier)}` : ''
+  }`
+  const image = input.image || generated
+  const imageEntry = input.image
+    ? { url: image, alt: input.title.slice(0, 110) }
+    : { url: image, width: 1200, height: 630, alt: input.title.slice(0, 110) }
   return {
     title: { absolute: title },
     description,
@@ -168,14 +191,21 @@ export function pageMeta(input: PageMetaInput): Metadata {
     openGraph: {
       type: input.type ?? 'website',
       siteName: SITE_NAME,
-      locale: 'en_US',
+      locale: 'en_IN',
       title,
       description,
       ...(url && { url }),
-      images: [{ url: image }],
+      images: [imageEntry],
       ...input.openGraph,
     } as Metadata['openGraph'],
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    twitter: {
+      card: 'summary_large_image',
+      site: '@IndIsraelCentre',
+      creator: '@IndIsraelCentre',
+      title,
+      description,
+      images: [{ url: image, alt: input.title.slice(0, 110) }],
+    },
   }
 }
 
@@ -211,6 +241,7 @@ export function articleJsonLd(input: {
     inLanguage: 'en',
     isAccessibleForFree: true,
     image: input.image ?? absoluteUrl(DEFAULT_OG_IMAGE),
+    hasPart: { '@type': 'WebPageElement', isAccessibleForFree: true, cssSelector: 'article' },
     ...(input.keywords && { keywords: input.keywords }),
     ...(input.doi && { sameAs: input.doi }),
   }
@@ -226,5 +257,24 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
       name: i.q,
       acceptedAnswer: { '@type': 'Answer', text: i.a },
     })),
+  }
+}
+
+type PageKind = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage'
+
+/** schema.org description of a page, tied to the Centre and the website, for AI and search engines. */
+export function webPageJsonLd(input: { type?: PageKind; path: string; name?: string; description?: string }) {
+  const url = absoluteUrl(input.path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': input.type ?? 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    ...(input.name && { name: input.name }),
+    ...(input.description && { description: input.description }),
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website` },
+    about: { '@type': 'Organization', '@id': ORG_ID },
+    publisher: { '@type': 'Organization', '@id': ORG_ID },
   }
 }

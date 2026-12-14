@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/write-for-us',
@@ -165,6 +166,7 @@ export default function WriteForUsPage() {
           </Reveal>
         </div>
       </section>
+      <PageSchema path="/about/write-for-us" type="WebPage" />
     </>
   )
 }

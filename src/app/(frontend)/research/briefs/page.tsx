@@ -9,6 +9,8 @@ import { Suspense } from 'react'
 import FilterBar from '@/components/FilterBar'
 import { getPublications, getGlobal } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/research/briefs',
@@ -61,6 +63,8 @@ export default async function BriefsPage() {
           )}
         </div>
       </section>
+      <ContextBlock variant="research" />
+      <PageSchema path="/research/briefs" type="CollectionPage" />
     </>
   )
 }

@@ -5,6 +5,8 @@ import { pageMeta } from '@/lib/seo'
 import StaticPageHero from '@/components/StaticPageHero'
 import ContactForm from '@/components/ContactForm'
 import { getGlobal } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/partner-with-us',
@@ -43,6 +45,8 @@ export default async function PartnerPage() {
           <ContactForm type="partner" />
         </div>
       </section>
+      <ContextBlock variant="contact" />
+      <PageSchema path="/about/partner-with-us" type="WebPage" />
     </>
   )
 }

@@ -5,6 +5,7 @@ import { pageMeta } from '@/lib/seo'
 import StaticPageHero from "@/components/StaticPageHero";
 import { getGlobal } from "@/lib/payload";
 import { formatDate } from "@/lib/utils";
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/privacy',
@@ -61,7 +62,7 @@ const SECTIONS = [
     ),
   },
   {
-    h: "Retention",
+    h: "How Long We Retain Data",
     body: (
       <p>
         Newsletter subscriptions retained until the subscriber unsubscribes or
@@ -171,6 +172,7 @@ export default async function PrivacyPage() {
               ))}
         </div>
       </section>
+      <PageSchema path="/privacy" type="WebPage" />
     </>
   );
 }

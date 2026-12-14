@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
@@ -37,6 +38,22 @@ function normalizeHeadings(data: SerializedEditorState): SerializedEditorState {
 // Links to other websites are marked nofollow and open safely; internal links are untouched.
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
+  // Inline images: short alt text and a resized copy instead of the full-size upload.
+  upload: (args: any) => {
+    const { node } = args
+    const doc = node?.value
+    if (doc && typeof doc === 'object' && typeof doc.url === 'string') {
+      const alt = String(doc.alt ?? '').slice(0, 110)
+      if (doc.url.startsWith('/') && doc.width && doc.height) {
+        return (
+          <Image src={doc.url} alt={alt} width={doc.width} height={doc.height} sizes="(min-width: 768px) 720px, 100vw" style={{ height: 'auto' }} />
+        )
+      }
+      // eslint-disable-next-line @next/next/no-img-element
+      return <img src={doc.url} alt={alt} loading="lazy" />
+    }
+    return (defaultConverters as any).upload(args)
+  },
   link: (args: any) => {
     const { node, nodesToJSX } = args
     const url: string | undefined = node?.fields?.url

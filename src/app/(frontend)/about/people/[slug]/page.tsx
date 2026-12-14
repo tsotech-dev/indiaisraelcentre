@@ -11,6 +11,7 @@ import Link from "next/link";
 import { getPerson, getPublications } from "@/lib/payload";
 import { formatDate, formatLabel, publicationPath } from "@/lib/utils";
 import { PILLARS } from "@/lib/pillars";
+import ContextBlock from '@/components/ContextBlock'
 
 export async function generateMetadata({
   params,
@@ -268,6 +269,7 @@ export default async function PersonProfilePage({
           )}
         </div>
       </section>
+      <ContextBlock variant="people" />
     </>
   );
 }

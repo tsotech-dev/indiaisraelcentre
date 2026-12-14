@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // render metadata in <head> for all requests.
   htmlLimitedBots: /.*/,
   images: {
+    deviceSizes: [480, 640, 750, 828, 1080, 1200],
+    imageSizes: [64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",

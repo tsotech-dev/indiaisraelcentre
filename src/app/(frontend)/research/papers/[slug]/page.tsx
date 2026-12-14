@@ -29,6 +29,9 @@ export async function generateMetadata({
     openGraph: {
       publishedTime: paper.publishedDate,
       authors: paper.authors.map((a: { name: string }) => a.name),
+      section: pillarLabel(paper.pillar),
+      tags: [pillarLabel(paper.pillar)],
+      modifiedTime: paper.updatedAt as string | undefined,
     },
   })
 }

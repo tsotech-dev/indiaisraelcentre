@@ -1,13 +1,14 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, splitHeading } from '@/lib/seo'
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllVideos } from "@/lib/payload";
 import { pillarLabel, formatDate } from "@/lib/utils";
+import PageSchema from '@/components/PageSchema'
 
 const PAGE_SIZE = 12;
 
@@ -112,8 +113,11 @@ export default async function WatchPage({
                           )}
                         </div>
                         <h2 className="font-display text-lg font-bold text-stone-900 group-hover:text-iic-navy leading-snug transition-colors">
-                          {v.title}
+                          {splitHeading(v.title).main}
                         </h2>
+                        {splitHeading(v.title).sub && (
+                          <p className="text-sm text-stone-600 mt-1">{splitHeading(v.title).sub}</p>
+                        )}
                         {v.description && (
                           <p className="text-sm text-stone-500 mt-2 leading-relaxed line-clamp-2">
                             {v.description}
@@ -155,6 +159,7 @@ export default async function WatchPage({
           )}
         </div>
       </section>
+      <PageSchema path="/watch" type="CollectionPage" />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { pageMeta } from '@/lib/seo'
 import StaticPageHero from "@/components/StaticPageHero";
 import { getGlobal } from "@/lib/payload";
 import { formatDate } from "@/lib/utils";
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/terms',
@@ -36,7 +37,7 @@ const SECTIONS = [
     ),
   },
   {
-    h: "Linking",
+    h: "Linking to This Website",
     body: (
       <p>
         Links to this site and to specific pieces of Centre content are
@@ -139,6 +140,7 @@ export default async function TermsPage() {
               ))}
         </div>
       </section>
+      <PageSchema path="/terms" type="WebPage" />
     </>
   );
 }

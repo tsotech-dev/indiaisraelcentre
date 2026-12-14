@@ -6,6 +6,8 @@ import Link from 'next/link'
 import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import { getGlobal } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/strategic-objective',
@@ -59,6 +61,8 @@ export default async function StrategicObjectivePage() {
           </Reveal>
         </div>
       </section>
+      <ContextBlock variant="about" />
+      <PageSchema path="/about/strategic-objective" type="WebPage" />
     </>
   )
 }

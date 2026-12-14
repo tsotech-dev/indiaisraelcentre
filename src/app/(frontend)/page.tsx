@@ -16,6 +16,7 @@ import HomeFaq from "@/components/HomeFaq";
 import { pageMeta, atLeast } from '@/lib/seo'
 import MediaMarquee from "@/components/MediaMarquee";
 import NewsBannerSlider, { type BannerSlide } from "@/components/NewsBannerSlider";
+import PageSchema from '@/components/PageSchema'
 import {
   pillarLabel,
   formatDate,
@@ -174,7 +175,7 @@ export default async function HomePage() {
                   <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-10">
                     <div>
                       <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight">
-                        Watch
+                        Watch Recent Videos
                       </h2>
                     </div>
                     <Link
@@ -682,6 +683,7 @@ export default async function HomePage() {
         </section>
         <HomeFaq />
       </div>
+      <PageSchema path="/" type="WebPage" />
     </>
   );
 }

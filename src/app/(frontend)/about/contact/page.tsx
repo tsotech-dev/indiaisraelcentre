@@ -6,6 +6,8 @@ import Link from "next/link";
 import StaticPageHero from "@/components/StaticPageHero";
 import Reveal from "@/components/Reveal";
 import { getGlobal } from "@/lib/payload";
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/contact',
@@ -117,6 +119,8 @@ export default async function ContactPage() {
           </p>
         </div>
       </section>
+      <ContextBlock variant="contact" />
+      <PageSchema path="/about/contact" type="ContactPage" />
     </>
   );
 }

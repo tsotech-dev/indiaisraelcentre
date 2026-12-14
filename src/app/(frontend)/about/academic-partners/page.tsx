@@ -6,6 +6,8 @@ import StaticPageHero from '@/components/StaticPageHero'
 import Reveal from '@/components/Reveal'
 import Image from 'next/image'
 import { getGlobal } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/academic-partners',
@@ -76,6 +78,8 @@ export default async function AcademicPartnersPage() {
           </Reveal>
         </div>
       </section>
+      <ContextBlock variant="about" />
+      <PageSchema path="/about/academic-partners" type="WebPage" />
     </>
   )
 }

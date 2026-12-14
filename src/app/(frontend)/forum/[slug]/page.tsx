@@ -1,7 +1,7 @@
 export const revalidate = 300
 
 import type { Metadata } from 'next'
-import { pageMeta, splitHeading, absoluteUrl, plainText, ORG_ID, SITE_NAME } from '@/lib/seo'
+import { pageMeta, splitHeading, absoluteUrl, plainText, ORG_ID, SITE_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -12,6 +12,7 @@ import JsonLd from '@/components/JsonLd'
 import Link from 'next/link'
 import { formatDate, conveningFormatLabel, pillarLabel } from '@/lib/utils'
 import { getConvening } from '@/lib/payload'
+import ContextBlock from '@/components/ContextBlock'
 
 type MediaObj = { url: string; alt?: string; width?: number; height?: number }
 
@@ -84,7 +85,7 @@ export default async function ConveningDetailPage({
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     inLanguage: 'en',
-    ...(photos.length > 0 && { image: photos.slice(0, 5) }),
+    image: photos.length > 0 ? photos.slice(0, 5) : [absoluteUrl(DEFAULT_OG_IMAGE)],
   }
 
   const galleryImages: { src: string; alt: string; caption?: string }[] = []
@@ -179,7 +180,7 @@ export default async function ConveningDetailPage({
                   <a
                     href={(c.pdfFile as MediaObj).url}
                     target="_blank"
-                    rel="noopener noreferrer nofollow"
+                    rel="noopener noreferrer"
                     className="text-iic-saffron-deep hover:underline"
                   >
                     Open it here.
@@ -189,7 +190,7 @@ export default async function ConveningDetailPage({
               <a
                 href={(c.pdfFile as MediaObj).url}
                 target="_blank"
-                rel="noopener noreferrer nofollow"
+                rel="noopener noreferrer"
                 className="inline-block mt-3 text-xs font-sans text-iic-saffron-deep hover:underline"
               >
                 Open PDF in new tab
@@ -300,6 +301,7 @@ export default async function ConveningDetailPage({
           </div>
         </section>
       )}
+      <ContextBlock variant="forum" />
     </>
   )
 }

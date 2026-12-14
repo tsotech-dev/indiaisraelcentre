@@ -6,6 +6,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Image from "next/image";
 import { getGlobal, getPeople } from "@/lib/payload";
+import PageSchema from '@/components/PageSchema'
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
@@ -258,12 +259,12 @@ export default async function AboutPage() {
                 / People
               </div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-stone-900 mb-10 leading-tight">
-                People
+                People Behind the Centre
               </h2>
             </Reveal>
 
             {([
-              { value: "academic", label: "Academic" },
+              { value: "academic", label: "Academic Partners" },
               { value: "media", label: "Media" },
             ] as const).map(({ value, label }) => {
               const group = people
@@ -375,6 +376,7 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
+      <PageSchema path="/about" type="AboutPage" />
     </>
   );
 }

@@ -11,6 +11,7 @@ import Reveal from '@/components/Reveal'
 import JsonLd from '@/components/JsonLd'
 import { getPublication, getPublications } from '@/lib/payload'
 import { pillarLabel } from '@/lib/utils'
+import ContextBlock from '@/components/ContextBlock'
 
 export async function generateMetadata({
   params,
@@ -27,7 +28,13 @@ export async function generateMetadata({
     fallbackDescription: `${piece.title}: a commentary from the India Israel Centre on the India-Israel bilateral relationship.`,
     type: 'article',
     path: `/research/commentary/${piece.slug.toLowerCase()}`,
-    openGraph: { publishedTime: piece.publishedDate },
+    openGraph: {
+      publishedTime: piece.publishedDate,
+      authors: Array.isArray(piece.authors) ? piece.authors.map((a: { name: string }) => a.name) : undefined,
+      section: pillarLabel(piece.pillar),
+      tags: [pillarLabel(piece.pillar)],
+      modifiedTime: piece.updatedAt as string | undefined,
+    },
   })
 }
 
@@ -188,6 +195,7 @@ export default async function CommentaryDetailPage({
           </div>
         </section>
       )}
+      <ContextBlock variant="research" />
     </>
   )
 }
