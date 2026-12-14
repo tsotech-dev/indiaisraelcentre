@@ -87,6 +87,17 @@ export default async function ConveningDetailPage({
     ...(photos.length > 0 && { image: photos.slice(0, 5) }),
   }
 
+  const galleryImages: { src: string; alt: string; caption?: string }[] = []
+  ;(Array.isArray(eventImages) ? (eventImages as { image?: unknown; caption?: string }[]) : []).forEach((item, i) => {
+    const img = item.image as MediaObj | undefined
+    if (!img?.url) return
+    galleryImages.push({
+      src: img.url,
+      alt: String(item.caption ?? img.alt ?? `Event photo ${i + 1}`).slice(0, 110),
+      caption: item.caption,
+    })
+  })
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -207,17 +218,7 @@ export default async function ConveningDetailPage({
               Photo Gallery
             </h2>
             <EventGallery
-              images={eventImages
-                .map((item: { image?: unknown; caption?: string }, i: number) => {
-                  const img = item.image as MediaObj | undefined
-                  if (!img?.url) return null
-                  return {
-                    src: img.url,
-                    alt: (item.caption ?? img.alt ?? `Event photo ${i + 1}`).slice(0, 110),
-                    caption: item.caption,
-                  }
-                })
-                .filter((x): x is { src: string; alt: string; caption: string | undefined } => x !== null)}
+              images={galleryImages}
             />
           </div>
         </section>

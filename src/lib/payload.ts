@@ -1,5 +1,5 @@
 import { cache } from 'react'
-import { getPayload, type Where } from 'payload'
+import { getPayload, type Payload, type Where } from 'payload'
 import config from '@payload-config'
 
 export async function getPayloadClient() {
@@ -7,6 +7,9 @@ export async function getPayloadClient() {
 }
 
 type PubType = 'paper' | 'brief' | 'commentary'
+
+// Same document type payload.find() returns, so callers get the types they had before.
+type FoundDoc = Awaited<ReturnType<Payload['find']>>['docs'][number]
 
 type SlugCollection = 'publications' | 'convenings' | 'people' | 'videos'
 
@@ -16,7 +19,7 @@ type SlugCollection = 'publications' | 'convenings' | 'people' | 'videos'
  * are thrown, not turned into "not found", so a database hiccup is never shown
  * (or cached) as a 404.
  */
-async function findBySlug(collection: SlugCollection, slug: string, extra?: Where, depth?: number) {
+async function findBySlug(collection: SlugCollection, slug: string, extra?: Where, depth?: number): Promise<FoundDoc | null> {
   const payload = await getPayloadClient()
   let wanted = slug
   try {
@@ -32,9 +35,9 @@ async function findBySlug(collection: SlugCollection, slug: string, extra?: Wher
       ...(depth !== undefined && { depth }),
     } as any)
   const exact = await run({ slug: { equals: wanted } }, 1)
-  if (exact.docs[0]) return exact.docs[0] as any
+  if (exact.docs[0]) return exact.docs[0] as FoundDoc
   const loose = await run({ slug: { like: wanted } }, 10)
-  return (loose.docs as any[]).find((d) => String(d.slug).toLowerCase() === wanted.toLowerCase()) ?? null
+  return (loose.docs as FoundDoc[]).find((d) => String(d.slug).toLowerCase() === wanted.toLowerCase()) ?? null
 }
 
 
