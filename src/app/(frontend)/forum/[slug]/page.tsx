@@ -16,7 +16,7 @@ import { getConvening } from '@/lib/payload'
 type MediaObj = { url: string; alt?: string; width?: number; height?: number }
 
 /** Absolute URLs of a convening's event photos. */
-function eventImageUrls(c: { eventImages?: unknown }): string[] {
+function eventImageUrls(c: Record<string, unknown>): string[] {
   const list = Array.isArray(c.eventImages) ? c.eventImages : []
   return list
     .map((e) => (e as { image?: MediaObj | string | null })?.image)
